@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict')
+const b=require('../chronique')(),ids=new Set(['a','b'])
+const first={id:'1',who:'a',others:['b'],stamp:1,date:'2026-12-19',session:'1',action:'Rencontre',result:'',attitude:'Neutre',state:'Blessé',faction:'Ligue',rank:'Contact',todo:'Chercher',due:'2026-12-20',done:false}
+const next={...first,id:'2',others:[],date:'2026-12-23',session:'2',attitude:'Favorable',state:'En activité',faction:'LIGUE',rank:'A quitté la faction',todo:'',due:''}
+let data=b.read([first,next],ids)
+assert.equal(b.profile(data,'a').state,'En activité')
+assert.equal(b.profile(data,'a').factions.length,0)
+assert.equal(b.profile(data,'a').open.length,1)
+assert.equal(b.profile(data,'b').state,'')
+assert.equal(b.profile(data,'b').log.length,1)
+assert.equal(b.profile(data,'b').open.length,0)
+assert.deepEqual(b.read(data,ids,data),data)
+assert.equal(b.profile(data.slice(1),'a').factions[0].rank,'Contact')
+const extra={...next,id:'3',stamp:3,rank:'Membre',attitude:'Hostile'}
+data=b.read([extra],ids,data)
+assert.equal(b.profile(data,'a').attitude,'Hostile')
+assert.equal(b.profile(data,'a').factions.length,1)
+for(const field of [{stamp:-1},{date:'2026-02-29'},{others:['a']},{others:['b','b']},{who:'c'},{rank:''},{attitude:'?'}])assert.throws(()=>b.read([{...first,...field}],ids))
+assert.throws(()=>b.read([next,next],ids))
+console.log('Journal, chronologie, témoins, rôles, départs, doublons et imports invalides vérifiés.')

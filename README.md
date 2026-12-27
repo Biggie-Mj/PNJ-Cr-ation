@@ -1,0 +1,99 @@
+# Visages · L’Atelier du MJ 0.5
+
+Application web de création et de suivi de PNJ pour Eberron. Le code, les illustrations et le registre de génération sont publics. Les personnages créés, le journal et les portraits personnels restent dans le stockage du navigateur. Les exports de jeu contiennent des informations destinées au MJ. Conserve-les en dehors du dépôt.
+
+## Sur iPhone et iPad
+
+Ouvre le site en HTTPS dans Safari, utilise Partager puis Sur l’écran d’accueil et ouvre l’icône une première fois avec Internet. Sous Sauvegardes, ouvre Installation et transfert pour vérifier la disponibilité hors ligne. Garde une copie JSON avant de changer d’appareil ou de navigateur. Choisis une seule adresse pour jouer. Chaque installation peut avoir sa propre galerie.
+
+Le service worker conserve uniquement les fichiers de l’application. Le navigateur peut supprimer ses données. La synchronisation entre appareils s’effectue par export puis import manuel. Le mode Ajout garde les fiches locales en cas de doublon d’identifiant. Pour transférer toutes les modifications, sauvegarde les deux appareils puis utilise le mode Restaurer sur le destinataire. Une copie de secours locale précède le remplacement ou l’ajout de nouvelles fiches quand le stockage est actif.
+
+Voir [le bilan des contrôles](AUDIT.md).
+
+## Essai
+
+Ouvre le fichier HTML autonome dans un navigateur qui exécute JavaScript. L’aperçu d’un fichier téléchargé sur iOS peut rester statique. Aucun serveur distant, compte ou abonnement requis. Pour servir le projet en local, exécute la construction puis utilise un serveur local sur le dossier de sortie. L’installation nécessite une origine sécurisée et les fichiers associés.
+
+1. Choisis les Fours de Nacre dans Lieu actif, puis touche Improviser. Les fiches tirées sont des ébauches, sans effet sur la chronologie de la campagne.
+2. Dans Préparer, touche Compléter la fiche. Une sélection manuelle fixe la valeur. Les contrôles détectent certaines incompatibilités entre références. Les textes libres et les contradictions narratives demandent toujours une relecture.
+3. Dans En jeu, choisis Si les PJ… puis Note la scène si elle a été jouée. Seule la fiche publique sert au partage avec les joueurs. Vérifie le portrait et le texte avant affichage.
+4. Dans Cockpit, choisis une fiche ou un lot. Le JSON MJ contient les secrets. Cockpit recrée ses identifiants à chaque import.
+5. Conserve une sauvegarde Visages en JSON avant tout changement de fichier, adresse ou appareil. Elle contient aussi les portraits, les notes et les secrets. Le mode Ajout ignore les identifiants déjà présents. Le mode Restauration remplace toute la galerie après confirmation.
+
+## Données
+
+Le bandeau indique l’état du stockage IndexedDB dans le navigateur actif. Le stockage des fichiers locaux dépend du navigateur. Les données peuvent être effacées ou devenir inaccessibles si le fichier change de chemin. Si la mémoire est temporaire, seule la sauvegarde manuelle permet la reprise. La sauvegarde ne chiffre pas les données. Les photos sont recadrées et réduites en JPEG. Conserve les originaux séparément.
+
+## Développement
+
+Le moteur est indépendant du navigateur. Sa graine reproduit les choix pour la même version, les mêmes paramètres et une galerie initiale identique. Les préférences géographiques sont des choix de conception modifiables dans moteur.js. Les tirages à thème n’imposent aucune vérité de campagne.
+
+- moteur.js regroupe la sélection, les compatibilités et les contrôles.
+- atelier.js gère IndexedDB, le contexte, les formulaires et les portraits.
+- interface.js relie les fiches, la galerie, les sauvegardes et Cockpit.
+- page.html fournit la structure et les styles.
+- registre.json contient les tables de génération de la version 3. Le suivi des parties et les données de galerie ne sont pas intégrés dans le fichier construit.
+
+Avec Node 24, depuis le dossier décompressé, sans dépendance supplémentaire, lance les commandes suivantes.
+
+```sh
+node tests/moteur.test.js
+node tests/collectifs.test.js
+node tests/chronique.test.js
+sh release.sh
+node tests/publication.test.js
+```
+
+La version à héberger est dans dist. Pour déployer depuis la racine du dépôt, copie aussi dist/index.html vers index.html et actualise la version du cache dans sw.js lors de chaque mise à jour. Pour réimporter un classeur de même structure avec Python 3, utilise une copie et conserve le registre antérieur. Les identifiants et découpages culturels du modèle v3 doivent rester stables.
+
+```sh
+python3 importer.py Registre_des_noms_Eberron.xlsx registre.json
+node tests/moteur.test.js
+node tests/collectifs.test.js
+node tests/chronique.test.js
+sh release.sh
+node tests/publication.test.js
+```
+
+Le fichier .gitignore exclut les exportations Visages et Cockpit nommées par défaut. Vérifie les fichiers avant chaque publication.
+
+## Interface Orfèvre 0.4
+
+Accueil présente six propositions par lieu. Choisir une carte ouvre son aperçu. Ajouter à ma galerie crée une fiche sauvegardée. Le bouton Improviser crée directement la fiche. Dans Galerie, bascule entre mosaïque et liste. Les archives de PNJ se trouvent dans le menu de tri. Les sauvegardes se gèrent depuis Sauvegardes ou la sacoche de l’accueil.
+
+Touche le portrait de la fiche pour changer de visage. Les 32 illustrations sont des propositions visuelles réutilisables. Les peuples sans portrait adapté utilisent des initiales. Le champ folio mémorise une sélection manuelle de 0 à 31, ou -1 pour les initiales. Une image personnelle prend le dessus. L’option Portrait automatique supprime le choix manuel et la copie locale de la photo. Vérifie le résultat avant tout partage avec les joueurs.
+
+Les quatre paysages évoquent des familles de décors. Ils ne constituent pas une représentation géographique exacte des 160 lieux. Le fichier palais.js gère les cartes et la navigation. Les illustrations originales sont embarquées dans art/ au format WebP. La construction les intègre directement à la page sans requête réseau. Les animations respectent le réglage de réduction des mouvements.
+
+## Groupes et relations
+
+Depuis l’accueil, touche Créer un groupe. Choisis l’un des huit modèles et un effectif de 2 à 20. Déplie les fiches de l’aperçu pour lire les motivations et les liens. Ajuste le nom, l’objectif et la tension, puis ajoute tout le groupe. Relancer génère une nouvelle proposition. Un groupe déjà enregistré se retrouve dans le filtre de la galerie. La famille partage un peuple, un milieu et un patronyme, un clan ou une désignation d’unité. Ce modèle ne simule ni les générations ni les familles mixtes.
+
+Pour un essai à partir d’une galerie vide sans réglages personnalisés, choisis Camp du Dernier Feu, Équipe du tournoi, cinq membres et la référence Mèche0. Donne au groupe le nom « Les Cinq de la Veille ». L’iota a perdu trois minutes de son rapport. Demande aux PJ quel témoin ils interrogent en premier, puis ouvre la fiche correspondante.
+
+Dans Liens, touche le nom d’un autre PNJ pour passer à sa fiche. Un seul lien suffit pour les deux sens. Douze types sont disponibles. La dernière modification de lien peut être annulée avant rechargement ou modification du groupe. Les monogrammes sur fond de paysage évitent de donner le même portrait à plusieurs membres dans un tirage. Tu peux toujours choisir un portrait manuellement.
+
+L’export de groupe Cockpit inclut les membres archivés du groupe. Le rôle mentionne le groupe et le champ MJ reprend la tension et les relations sous forme de texte. Seule la sauvegarde Visages conserve les liens éditables, leurs notes et les profils de population. Les sauvegardes de la version 0.2 sont acceptées. Pour le transfert vers un appareil déjà utilisé, le mode Ajouter des fiches préserve les fiches, les liens entre fiches existantes et les profils locaux. Le mode Restaurer remplace toute la galerie.
+
+## Population
+
+Sélectionne le lieu actif et ouvre Population. Le premier bouton cible le lieu, le second son territoire. Tout à zéro permet de repartir de zéro. Cherche les peuples à inclure puis indique des poids entiers. Avec un poids de 3 pour Nain et 1 pour Gnome, seuls ces deux peuples apparaîtront, avec respectivement 75 % et 25 % de chances par tirage. Un petit groupe peut s’écarter de ces proportions. Les poids sont des préférences de jeu, sans prétention de recensement officiel.
+
+Un peuple explicite prime sur la règle du lieu, qui prime sur celle du territoire. Les métiers imposés peuvent restreindre le tirage. Sans réglage personnel, les propositions illustrées de l’accueil privilégient la variété des portraits. Les boutons de réinitialisation rétablissent le comportement par défaut. Les fiches existantes restent intactes.
+
+Les modèles sont dans collectifs.js et les formulaires de gestion dans liens.js. Le contrôle automatique vérifie des compatibilités de données, pas la cohérence de chaque phrase de fiction.
+
+## Suivi de campagne · 0.4
+
+Avant de changer de version, enregistre une copie JSON dans Sauvegardes. La version 0.4 utilise son propre emplacement dans IndexedDB. Au premier lancement sur la même origine, elle lit la galerie locale antérieure si elle est visible. Les versions 0.4 et 0.5 utilisent le même stockage sur une origine commune. Les versions antérieures évoluent séparément. Si la galerie est vide, utilise Sauvegardes et choisis le fichier JSON de la version précédente. Le mode Ajout conserve les fiches et les événements qui portent déjà un identifiant connu. Il ne fusionne pas deux modifications d’une même fiche. Restaurer remplace toute la galerie. La version 0.3 ne peut pas lire les sauvegardes 0.4.
+
+### En cours de séance
+
+- Campagne puis Carte affiche jusqu’à six voisins directs du personnage sélectionné. Feuillette les pages pour les groupes plus nombreux. Touche un voisin pour le centrer, la flèche pour revenir et le centre pour ouvrir la fiche. Les pointillés relient les voisins visibles entre eux. La liste donne le sens précis de chaque relation. Le crayon la modifie.
+- Dans Mémoire ou Campagne, choisis Événement. Sélectionne le PNJ principal, la date réelle de séance et un libellé libre. Renseigne seulement les éléments utiles. Les autres témoins voient la scène dans leur mémoire sans hériter des changements du PNJ principal.
+- Sous Affiliation et rôle, écris un nom ou sélectionne une organisation. Avec le bouton Affiliation d’une fiche, la valeur ORG sert de suggestion. Chaque entrée concerne une faction. Un nouveau rôle daté remplace le rôle antérieur dans cette organisation. « A quitté la faction » conserve l’historique.
+- La situation, l’attitude et les rôles sont calculés séparément selon la date de séance. Pour une même date, la saisie la plus récente l’emporte. L’échéance est facultative. Une suite passe de « À jouer » à « Terminée » en la touchant. Le journal filtre les séances, les suites en cours et les textes. Les anciennes notes sont consultables dans Notes de rencontre et sur les fiches.
+- L’attitude de campagne s’affiche en haut de la fiche en jeu. Elle ne modifie pas les textes générés. Les événements et les changements de liens se saisissent séparément. La carte montre les liens actuels.
+- L’export Cockpit conserve ses huit champs. Le champ privé hides contient aussi les rôles, la situation, l’attitude et les suites en cours. Seule la sauvegarde Visages conserve tout l’historique. N’envoie pas ces deux exports aux joueurs.
+
+Le modèle de suivi se trouve dans chronique.js, les vues dans campagne.js et les styles de la carte dans carte.css.

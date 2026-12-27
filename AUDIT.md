@@ -1,0 +1,28 @@
+# Audit de publication · Visages 0.5
+
+## Périmètre et résultats
+
+| Domaine | Contrôle | Résultat |
+|---|---|---|
+| Registre | Réimport du classeur v3 par importer.py | Données identiques octet par octet à registre.json |
+| Noms | 42 peuples, 200 prénoms par sexe et 200 noms par peuple | 25 200 entrées distinctes après normalisation |
+| Banques | Identifiants et volumes | 9 561 entrées réparties dans 69 banques |
+| Création individuelle | 1 980 générations, 500 métiers, 210 milieux et 160 lieux | Tests automatisés réussis |
+| Groupes | 66 groupes, 1 064 membres | Connexions, noms, familles et tailles vérifiés |
+| Population | Simulation de 1 000 tirages à 75 % de nains | 746 nains. Test des exceptions locales réussi |
+| Accueil | 6 propositions pour chacun des 160 lieux | Les 960 propositions respectent la liste locale de peuples |
+| Campagne | État, départ de faction, témoins, identifiants invalides | Tests réussis |
+| Transfert | Restauration du modèle et rejet d’une relation orpheline | État conservé. Huit champs Cockpit vérifiés |
+| Publication | Chargement et improvisation en préversion Chromium | Fiche créée et stockage local actif |
+| Hors connexion | Simulation de la coupure de réseau dans le service worker | Retour de la page pour la racine et index.html. Cinq ressources en cache |
+
+## Correctifs apportés
+
+- Les propositions de l’accueil respectent les peuples du lieu même sans réglage personnalisé.
+- Les sauvegardes conservent les dates de modification et la fiche sélectionnée. Les imports refusent les identifiants entrants en double.
+- Lors d’un remplacement, la copie précédente et la nouvelle galerie sont écrites ensemble dans IndexedDB si le stockage est actif. Une seule copie locale est conservée.
+- Une icône, un manifeste, le cache et son indicateur dans Sauvegardes accompagnent la version hébergée.
+
+## Points à valider en conditions réelles
+
+L’intégration des tables ne garantit pas la cohérence narrative de tous les tirages. Les contrôles automatisés ne remplacent ni un essai Safari sur iPhone et iPad en mode avion, ni un import dans l’application Cockpit réelle. La synchronisation interappareils reste manuelle. Les données locales peuvent être effacées et les exports ne sont pas chiffrés. Une fois la galerie restaurée, vérifie le dernier personnage et la dernière séance avant de supprimer une copie externe.

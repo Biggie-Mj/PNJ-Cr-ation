@@ -1,0 +1,16 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#09171c"><meta name="visages-version" content="0.5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Visages"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="manifest" href="./app.webmanifest"><title>Visages 0.5 · L’Atelier du MJ</title>
+<style>/*STYLE*/</style></head>
+<body>
+<header><div class="topbar">
+<button class="brand" onclick="go('home')" disabled aria-label="Visages · Accueil">
+<svg width="48" height="52" viewBox="0 0 52 58" fill="none" stroke="currentColor" aria-hidden="true">
+<circle cx="26" cy="29" r="20" stroke-opacity=".5"/><path d="M26 2L30 15 46 12 41 29 44 43 31 44 26 56 21 44 8 43 11 29 6 12 22 15Z" stroke-width=".8"/><path d="M2 28H50M26 9V49" opacity=".6"/><path fill="#102329" d="M26 7 43 19 39 38 26 50 13 38 9 19Z"/><path d="M9 19 26 22 43 19 33 33 26 50 19 33Z M26 7V22L19 33H33L26 22M13 38L19 33M39 38L33 33" stroke-width="1.5"/><path d="m26 0 2 4-2 4-2-4zM0 29l4-2 4 2-4 2zm44 0 4-2 4 2-4 2z" fill="#f3c885"/></svg>
+<span>VISAGES<small>L’ATELIER DU MJ</small></span></button>
+<div id="navigation"></div><button id="quick" class="gold" onclick="newNpc()" disabled>Improviser</button></div></header>
+<div id="state" role="status">Ouverture du registre…</div>
+<main id="main"></main>
+<section id="collection" hidden>
+<div class="row spread"><h1>Galerie <span id="count"></span></h1><button class="green" onclick="create()">Créer sur mesure</button></div>
+<div id="crews" class="space"></div><div class="filters"><input type="search" id="search" placeholder="Nom, lieu, indice…" oninput="list()" aria-label="Rechercher"><select id="sort" onchange="list()" aria-label="Trier"><option>Récents</option><option>Nom</option><option>Lieu</option><option>Favoris</option><option>Archives</option></select><button id="local" onclick="scope=scope==='all'?'local':'all';list()">Lieu actif</button><button id="layout" aria-label="Changer de vue" onclick="mosaic=!mosaic;list()">Vue</button></div><div id="people"></div></section>
+<dialog id="modal"></dialog><div id="toast" hidden></div>
+<!-- SCRIPTS --></body></html>
