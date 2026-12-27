@@ -109,7 +109,7 @@ function front(){
  const recent=all.filter(x=>!x.arch).sort((a,b)=>b.touch-a.touch).slice(0,6)
  const picks=recent.length?headings('Derniers personnages','<button class="link" onclick="gallery()">Tout voir '+ico('next')+'</button>')+'<div class="rack">'+recent.map(q=>tile(q,'use(roster()['+all.indexOf(q)+'])')).join('')+'</div>':''
  return `<section class="cover"><div class="intro"><div class="cap rune">Eberron &nbsp; ◆ &nbsp; Carnet du maître</div><h1>Qui entre<br><em>en scène ?</em></h1>${locationRow()}</div><div class="spark"></div></section>
- <div class="choices">${buttonArt(0,'Improviser','Un PNJ en un geste','newNpc()')}${buttonArt(1,'Sur mesure','Créer une fiche','create()')}${buttonArt(2,'Galerie',all.length?all.length+' fiche'+(all.length>1?'s':''):'Mes personnages','gallery()')}${buttonArt(3,'Archives','Importer et exporter','settings()')}</div>
+ <div class="choices">${buttonArt(0,'Improviser','Un PNJ en un geste','newNpc()')}${buttonArt(1,'Sur mesure','Créer une fiche','create()')}${buttonArt(2,'Galerie',all.length?all.length+' fiche'+(all.length>1?'s':''):'Mes personnages','gallery()')}${buttonArt(3,'Sauvegardes','Importer et exporter','settings()')}</div>
  ${encounterTools()}${campaignStrip()}${picks}${headings('Rencontres possibles','<button class="link" onclick="draw++;refill();render()">'+ico('refresh')+' Renouveler</button>')}
  <div class="rack">${proposals.map((q,i)=>tile(q,'preview('+i+')')).join('')}</div>
  ${headings('Changer de décor')}
@@ -130,11 +130,12 @@ function list(){
  $('people').innerHTML=visible.map(q=>mosaic?tile(q,'use(roster()['+all.indexOf(q)+'])'):`<button class="person" onclick="use(roster()[${all.indexOf(q)}])">${thumb(q,'med')}<span class="grow">${q.star?'★ ':''}${esc(q.name)}<small>${esc(q.MET)} · ${esc(q.GEO)}</small></span>${ico('next')}</button>`).join('')||'<div class="empty">'+artIcon(2)+'<h2>'+(all.length?'Aucune fiche correspondante':'Le premier chapitre')+'</h2><p>'+(all.length?'Modifie ta recherche ou tes filtres.':'Crée un personnage ou importe tes fiches existantes.')+'</p><button class="green" onclick="create()">Créer sur mesure</button> <button onclick="settings()">Importer</button></div>'
 }
 function sheet(){
+ if(tab===0)return play()
  const same=all.filter(q=>q!==p&&!q.arch&&q.GEO===p.GEO).slice(0,5)
  return `<div class="toolbar row spread"><button class="link" onclick="gallery()">${ico('back')} Galerie</button>${locationRow()}</div>
  <div class="hero scene w${world(p.GEO)}"><button class="porthole" aria-label="Choisir le portrait" onclick="picture()">${thumb(p,'portrait')}<i>${ico('pen')}</i></button><div class="info"><span class="cap">${esc(p.GEO||'Sans lieu')} · ${esc(p.arch?'Archivé':p.status||'Import')}</span><h1>${esc(p.name)}</h1><p>${esc([p.MET,p.group,p.origin].filter(Boolean).join(' · '))}</p></div><button class="fave ${p.star?'lit':''}" aria-label="Favori" onclick="save();p.star=!p.star;render()">${ico('star')}</button></div>
   ${companyOf(p)?'<button class="wide bannerChip" onclick="tab=3;render()">'+ico('people')+esc(companyOf(p).name)+' · '+esc(p.duty)+' '+ico('next')+'</button>':''}
- <nav>${['En jeu','Préparer','Mémoire','Liens','Cockpit'].map((l,i)=>`<button class="${tab===i?'on':''}" onclick="tab=${i};render()">${ico(['eye','pen','hour','people','send'][i])}${l}</button>`).join('')}</nav>
+ ${sheetTabs()}
  <div class="dossier"><div class="content">${[play,prep,memory,network,cockpit][tab]()}<div class="row wrap tools">${badges()}</div><p class="note">Tirage ${esc(p.seed||'importé')} · Les propositions restent à valider en jeu.</p></div>
  <aside><div class="card asideinfo"><span class="cap">Lieu de rencontre</span><div class="scene w${world(p.GEO)}"><span>${esc(p.GEO||'Sans lieu')}</span></div><p class="cap">Intrigue</p><h3>${esc(p.theme||'À définir')}</h3><div class="space">${esc(p.ATT)}</div><button class="wide" onclick="note()">＋ Rencontre</button></div>
  ${same.length?'<h3>Au même endroit</h3>'+same.map(q=>'<button class="person" onclick="use(roster()['+all.indexOf(q)+'])">'+thumb(q,'med')+'<span>'+esc(q.name)+'<small>'+esc(q.MET)+'</small></span></button>').join(''):''}</aside></div>`
@@ -144,6 +145,8 @@ function render(){
  $('collection').hidden=true
  $('main').innerHTML=view==='home'?front():view==='sheet'&&p?sheet():view==='campaign'?campaign():''
  if(view==='gallery')archiveView()
+ const here=document.querySelector('.castRail [aria-pressed=true]')
+ if(here){const rail=here.parentElement;rail.scrollLeft=here.offsetLeft-rail.offsetLeft-(rail.clientWidth-here.clientWidth)/2}
  remember()
 }
 

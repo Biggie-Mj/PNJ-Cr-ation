@@ -1,13 +1,13 @@
 const scope=self.registration.scope
 const prefix='visages:'+scope+':'
-const cacheId=prefix+'0.5.1'
+const cacheId=prefix+'0.6.0'
 const at=s=>new URL(s,scope).href
 const bundle=['index.html','app.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png'].map(at)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const responses=await Promise.all(bundle.map(async url=>{
   const response=await fetch(url===bundle[0]?scope:url,{cache:'reload',credentials:'same-origin'})
   if(!response.ok||response.redirected)throw Error('Fichier indisponible')
-  if(url===bundle[0]&&!(await response.clone().text()).includes('name="visages-version" content="0.5"'))throw Error('Page inattendue')
+  if(url===bundle[0]&&!(await response.clone().text()).includes('name="visages-version" content="0.6"'))throw Error('Page inattendue')
   if(url!==bundle[0]&&response.headers.get('content-type')?.includes('text/html'))throw Error('Ressource inattendue')
   return response
  }))

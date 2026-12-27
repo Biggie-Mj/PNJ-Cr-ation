@@ -1,6 +1,13 @@
-# Audit de publication · Visages 0.5
+# Audit de publication · Visages 0.6
 
-## Périmètre et résultats
+## Contrôles de la version 0.6
+
+- En préversion Chromium, création instantanée, aperçu, projection du portrait et du nom, retour MJ et passage de Préparer à En jeu.
+- Rendu des cinq onglets pour les 42 peuples, contrôle des champs modifiables et des volets privés.
+- Vérification de 24 combinaisons de projection avec portrait du registre, image personnelle simulée et sceau anonyme. Contrôle du texte échappé et de l’absence des champs privés.
+- Navigation entre PNJ d’un lieu et entre membres d’un groupe. Les quatre suites de tests précédentes ont été relancées.
+
+## Bilan initial de la version 0.5
 
 | Domaine | Contrôle | Résultat |
 |---|---|---|

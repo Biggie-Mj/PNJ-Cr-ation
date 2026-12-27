@@ -1,6 +1,12 @@
-# Visages · L’Atelier du MJ 0.5
+# Visages · L’Atelier du MJ 0.6
 
 Application web de création et de suivi de PNJ pour Eberron. Le code, les illustrations et le registre de génération sont publics. Les personnages créés, le journal et les portraits personnels restent dans le stockage du navigateur. Les exports de jeu contiennent des informations destinées au MJ. Conserve-les en dehors du dépôt.
+
+## Nouveautés de la version 0.6
+
+La [charte graphique](CHARTE.md) unifie les menus, les dialogues et les fiches. Dans **En jeu**, touche la réplique, l’objectif, la voix ou le geste pour les modifier. Le bandeau de personnages permet de passer aux autres membres du groupe ou, pour un personnage indépendant, aux autres PNJ du lieu.
+
+Ouvre **Vue joueurs** pour prévisualiser le portrait seul. Coche le nom ou les informations révélées si nécessaire. Pour renseigner celles-ci, utilise **Mémoire → Ce que savent les joueurs**. Lance la projection avant de montrer ton écran. **Retour MJ** réaffiche ta fiche privée.
 
 ## Sur iPhone et iPad
 
@@ -40,6 +46,7 @@ Avec Node 24, depuis le dossier décompressé, sans dépendance supplémentaire,
 node tests/moteur.test.js
 node tests/collectifs.test.js
 node tests/chronique.test.js
+node tests/scene.test.js
 sh release.sh
 node tests/publication.test.js
 ```
@@ -51,6 +58,7 @@ python3 importer.py Registre_des_noms_Eberron.xlsx registre.json
 node tests/moteur.test.js
 node tests/collectifs.test.js
 node tests/chronique.test.js
+node tests/scene.test.js
 sh release.sh
 node tests/publication.test.js
 ```
@@ -85,7 +93,7 @@ Les modèles sont dans collectifs.js et les formulaires de gestion dans liens.js
 
 ## Suivi de campagne · 0.4
 
-Avant de changer de version, enregistre une copie JSON dans Sauvegardes. La version 0.4 utilise son propre emplacement dans IndexedDB. Au premier lancement sur la même origine, elle lit la galerie locale antérieure si elle est visible. Les versions 0.4 et 0.5 utilisent le même stockage sur une origine commune. Les versions antérieures évoluent séparément. Si la galerie est vide, utilise Sauvegardes et choisis le fichier JSON de la version précédente. Le mode Ajout conserve les fiches et les événements qui portent déjà un identifiant connu. Il ne fusionne pas deux modifications d’une même fiche. Restaurer remplace toute la galerie. La version 0.3 ne peut pas lire les sauvegardes 0.4.
+Avant de changer de version, enregistre une copie JSON dans Sauvegardes. La version 0.4 utilise son propre emplacement dans IndexedDB. Au premier lancement sur la même origine, elle lit la galerie locale antérieure si elle est visible. Les versions 0.4, 0.5 et 0.6 utilisent le même stockage sur une origine commune. Les versions antérieures évoluent séparément. Si la galerie est vide, utilise Sauvegardes et choisis le fichier JSON de la version précédente. Le mode Ajout conserve les fiches et les événements qui portent déjà un identifiant connu. Il ne fusionne pas deux modifications d’une même fiche. Restaurer remplace toute la galerie. La version 0.3 ne peut pas lire les sauvegardes 0.4.
 
 ### En cours de séance
 

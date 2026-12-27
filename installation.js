@@ -21,7 +21,7 @@ async function enableOffline(){
 }
 function helpPanel(){
  const tips=onlineApp?'Sur iPhone ou iPad, ouvre cette adresse dans Safari et utilise Partager puis Sur l’écran d’accueil. Ouvre ensuite l’icône une première fois avec Internet et vérifie ici la disponibilité hors ligne.':'Pour installer l’application, utilise sa version en ligne.'
- return '<details><summary>Installation et transfert · 0.5</summary><p id="availability">'+esc(offlineHint)+'</p><p class="space">'+tips+'</p><p>Chaque navigateur et chaque installation ont leur propre galerie. Sur le premier appareil, sauvegarde le JSON dans Fichiers. Sur le second, choisis Restaurer pour récupérer cette version complète, ou Ajouter pour conserver les fiches locales déjà présentes.</p><p class="note">Le fichier JSON contient les secrets et les portraits. Garde-le privé.</p></details>'
+ return '<details><summary>Installation et transfert · 0.6</summary><p id="availability">'+esc(offlineHint)+'</p><p class="space">'+tips+'</p><p>Chaque navigateur et chaque installation ont leur propre galerie. Sur le premier appareil, sauvegarde le JSON dans Fichiers. Sur le second, choisis Restaurer pour récupérer cette version complète, ou Ajouter pour conserver les fiches locales déjà présentes.</p><p class="note">Le fichier JSON contient les secrets et les portraits. Garde-le privé.</p></details>'
 }
 function recoveryPanel(){
  if(!db||unsafe)return ''

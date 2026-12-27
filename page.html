@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#09171c"><meta name="visages-version" content="0.5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Visages"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="manifest" href="./app.webmanifest"><title>Visages 0.5 · L’Atelier du MJ</title>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#09171c"><meta name="visages-version" content="0.6"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Visages"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="manifest" href="./app.webmanifest"><title>Visages 0.6 · L’Atelier du MJ</title>
 <style>/*STYLE*/</style></head>
 <body>
 <header><div class="topbar">
@@ -12,5 +12,5 @@
 <section id="collection" hidden>
 <div class="row spread"><h1>Galerie <span id="count"></span></h1><button class="green" onclick="create()">Créer sur mesure</button></div>
 <div id="crews" class="space"></div><div class="filters"><input type="search" id="search" placeholder="Nom, lieu, indice…" oninput="list()" aria-label="Rechercher"><select id="sort" onchange="list()" aria-label="Trier"><option>Récents</option><option>Nom</option><option>Lieu</option><option>Favoris</option><option>Archives</option></select><button id="local" onclick="scope=scope==='all'?'local':'all';list()">Lieu actif</button><button id="layout" aria-label="Changer de vue" onclick="mosaic=!mosaic;list()">Vue</button></div><div id="people"></div></section>
-<dialog id="modal"></dialog><div id="toast" hidden></div>
+<dialog id="modal"></dialog><dialog id="projection" aria-label="Vue joueurs"></dialog><div id="toast" hidden></div>
 <!-- SCRIPTS --></body></html>
