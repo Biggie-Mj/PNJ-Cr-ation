@@ -1,0 +1,771 @@
+[
+ {
+  "folio": 1,
+  "group": "Humain",
+  "sex": "Masculin",
+  "candidate": "G001-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 3,
+  "group": "Humain",
+  "sex": "Masculin",
+  "candidate": "G001-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 0,
+  "group": "Humain",
+  "sex": "Féminin",
+  "candidate": "G006-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 2,
+  "group": "Humain",
+  "sex": "Féminin",
+  "candidate": "G002-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 5,
+  "group": "Elfe",
+  "sex": "Masculin",
+  "candidate": "G029-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 4,
+  "group": "Elfe",
+  "sex": "Féminin",
+  "candidate": "G027-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 8,
+  "group": "Nain",
+  "sex": "Masculin",
+  "candidate": "G047-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 95,
+  "group": "Nain",
+  "sex": "Masculin",
+  "candidate": "G045-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 9,
+  "group": "Nain",
+  "sex": "Féminin",
+  "candidate": "G047-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 94,
+  "group": "Nain",
+  "sex": "Féminin",
+  "candidate": "G046-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 27,
+  "group": "Gnome",
+  "sex": "Masculin",
+  "candidate": "G055-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 63,
+  "group": "Gnome",
+  "sex": "Féminin",
+  "candidate": "G053-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 28,
+  "group": "Halfelin",
+  "sex": "Masculin",
+  "candidate": "G057-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 29,
+  "group": "Halfelin",
+  "sex": "Féminin",
+  "candidate": "G058-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 17,
+  "group": "Drakéide",
+  "sex": "Masculin",
+  "candidate": "G087-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 69,
+  "group": "Drakéide",
+  "sex": "Féminin",
+  "candidate": "G086-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 11,
+  "group": "Orque",
+  "sex": "Masculin",
+  "candidate": "G099-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 66,
+  "group": "Orque",
+  "sex": "Masculin",
+  "candidate": "G099-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 67,
+  "group": "Orque",
+  "sex": "Féminin",
+  "candidate": "G100-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 31,
+  "group": "Goliath",
+  "sex": "Masculin",
+  "candidate": "G103-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 65,
+  "group": "Goliath",
+  "sex": "Féminin",
+  "candidate": "G103-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 32,
+  "group": "Aasimar",
+  "sex": "Masculin",
+  "candidate": "G115-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 33,
+  "group": "Aasimar",
+  "sex": "Féminin",
+  "candidate": "G113-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 62,
+  "group": "Tieffelin",
+  "sex": "Masculin",
+  "candidate": "G109-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 26,
+  "group": "Tieffelin",
+  "sex": "Féminin",
+  "candidate": "G110-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 12,
+  "group": "Forgelier",
+  "sex": "Neutre",
+  "candidate": "G063-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 13,
+  "group": "Forgelier",
+  "sex": "Neutre",
+  "candidate": "G061-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 72,
+  "group": "Forgelier",
+  "sex": "Neutre",
+  "candidate": "G061-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 73,
+  "group": "Forgelier",
+  "sex": "Neutre",
+  "candidate": "G061-P03",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 92,
+  "group": "Forgelier",
+  "sex": "Neutre",
+  "candidate": "G061-P04",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 93,
+  "group": "Forgelier",
+  "sex": "Neutre",
+  "candidate": "G061-P05",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 14,
+  "group": "Humain d’Aen",
+  "sex": "Masculin",
+  "candidate": "G017-P03",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 78,
+  "group": "Humain d’Aen",
+  "sex": "Masculin",
+  "candidate": "G017-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 15,
+  "group": "Humain d’Aen",
+  "sex": "Féminin",
+  "candidate": "G020-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 79,
+  "group": "Humain d’Aen",
+  "sex": "Féminin",
+  "candidate": "G018-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 10,
+  "group": "Gobelin",
+  "sex": "Masculin",
+  "candidate": "G075-P05",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 68,
+  "group": "Gobelin",
+  "sex": "Féminin",
+  "candidate": "G076-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 7,
+  "group": "Drow",
+  "sex": "Masculin",
+  "candidate": "G037-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 6,
+  "group": "Drow",
+  "sex": "Féminin",
+  "candidate": "G038-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 80,
+  "group": "Haut-elfe",
+  "sex": "Masculin",
+  "candidate": "G031-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 81,
+  "group": "Haut-elfe",
+  "sex": "Féminin",
+  "candidate": "G031-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 74,
+  "group": "Shadar-kai",
+  "sex": "Masculin",
+  "candidate": "G040-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 75,
+  "group": "Shadar-kai",
+  "sex": "Féminin",
+  "candidate": "G040-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 76,
+  "group": "Elfe des bois",
+  "sex": "Masculin",
+  "candidate": "G034-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 77,
+  "group": "Elfe des bois",
+  "sex": "Féminin",
+  "candidate": "G035-P07",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 34,
+  "group": "Duergar",
+  "sex": "Masculin",
+  "candidate": "G051-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 35,
+  "group": "Duergar",
+  "sex": "Féminin",
+  "candidate": "G051-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 82,
+  "group": "Humain de Sarlona",
+  "sex": "Masculin",
+  "candidate": "G023-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 83,
+  "group": "Humain de Sarlona",
+  "sex": "Féminin",
+  "candidate": "G023-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 61,
+  "group": "Changelin",
+  "sex": "Masculin",
+  "candidate": "G066-P03",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 25,
+  "group": "Changelin",
+  "sex": "Féminin",
+  "candidate": "G066-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 64,
+  "group": "Féral",
+  "sex": "Masculin",
+  "candidate": "G069-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 30,
+  "group": "Féral",
+  "sex": "Féminin",
+  "candidate": "G069-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 36,
+  "group": "Kalashtar",
+  "sex": "Masculin",
+  "candidate": "G072-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 37,
+  "group": "Kalashtar",
+  "sex": "Féminin",
+  "candidate": "G072-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 84,
+  "group": "Khoravar",
+  "sex": "Masculin",
+  "candidate": "G042-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 85,
+  "group": "Khoravar",
+  "sex": "Féminin",
+  "candidate": "G042-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 24,
+  "group": "Hobgobelin",
+  "sex": "Masculin",
+  "candidate": "G079-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 60,
+  "group": "Hobgobelin",
+  "sex": "Féminin",
+  "candidate": "G080-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 38,
+  "group": "Gobelours",
+  "sex": "Masculin",
+  "candidate": "G083-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 39,
+  "group": "Gobelours",
+  "sex": "Féminin",
+  "candidate": "G083-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 16,
+  "group": "Kobold",
+  "sex": "Masculin",
+  "candidate": "G090-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 86,
+  "group": "Kobold",
+  "sex": "Féminin",
+  "candidate": "G091-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 20,
+  "group": "Minotaure",
+  "sex": "Masculin",
+  "candidate": "G123-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 87,
+  "group": "Minotaure",
+  "sex": "Féminin",
+  "candidate": "G123-P03",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 40,
+  "group": "Githyanki",
+  "sex": "Masculin",
+  "candidate": "G129-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 41,
+  "group": "Githyanki",
+  "sex": "Féminin",
+  "candidate": "G129-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 42,
+  "group": "Githzerai",
+  "sex": "Masculin",
+  "candidate": "G131-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 43,
+  "group": "Githzerai",
+  "sex": "Féminin",
+  "candidate": "G131-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 22,
+  "group": "Tabaxi",
+  "sex": "Masculin",
+  "candidate": "G119-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 71,
+  "group": "Tabaxi",
+  "sex": "Féminin",
+  "candidate": "G120-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 19,
+  "group": "Tortle",
+  "sex": "Masculin",
+  "candidate": "G122-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 88,
+  "group": "Tortle",
+  "sex": "Féminin",
+  "candidate": "G121-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 18,
+  "group": "Aarakocra",
+  "sex": "Masculin",
+  "candidate": "G125-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 70,
+  "group": "Aarakocra",
+  "sex": "Féminin",
+  "candidate": "G126-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 44,
+  "group": "Hadozee",
+  "sex": "Masculin",
+  "candidate": "G128-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 45,
+  "group": "Hadozee",
+  "sex": "Féminin",
+  "candidate": "G128-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 46,
+  "group": "Thri-kreen",
+  "sex": "Masculin",
+  "candidate": "G135-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 47,
+  "group": "Thri-kreen",
+  "sex": "Féminin",
+  "candidate": "G135-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 48,
+  "group": "Naga",
+  "sex": "Masculin",
+  "candidate": "G118-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 49,
+  "group": "Naga",
+  "sex": "Féminin",
+  "candidate": "G118-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 50,
+  "group": "Vampire",
+  "sex": "Masculin",
+  "candidate": "G116-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 51,
+  "group": "Vampire",
+  "sex": "Féminin",
+  "candidate": "G116-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 21,
+  "group": "Gnoll",
+  "sex": "Masculin",
+  "candidate": "G127-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 89,
+  "group": "Gnoll",
+  "sex": "Féminin",
+  "candidate": "G127-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 52,
+  "group": "Ogre",
+  "sex": "Masculin",
+  "candidate": "G106-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 53,
+  "group": "Ogre",
+  "sex": "Féminin",
+  "candidate": "G106-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 54,
+  "group": "Troll",
+  "sex": "Masculin",
+  "candidate": "G107-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 55,
+  "group": "Troll",
+  "sex": "Féminin",
+  "candidate": "G107-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 23,
+  "group": "Illithid",
+  "sex": "Neutre",
+  "candidate": "G133-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 90,
+  "group": "Illithid",
+  "sex": "Neutre",
+  "candidate": "G133-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 56,
+  "group": "Draconien",
+  "sex": "Masculin",
+  "candidate": "G097-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 57,
+  "group": "Draconien",
+  "sex": "Féminin",
+  "candidate": "G097-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 58,
+  "group": "Géant de Xen’drik",
+  "sex": "Masculin",
+  "candidate": "G108-P01",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 59,
+  "group": "Géant de Xen’drik",
+  "sex": "Féminin",
+  "candidate": "G108-P02",
+  "policy": "preserve",
+  "verified": false
+ },
+ {
+  "folio": 91,
+  "group": "Kobold",
+  "variant": "Qorrashi",
+  "sex": "Neutre",
+  "candidate": "G096-P01",
+  "policy": "preserve",
+  "verified": false
+ }
+]
