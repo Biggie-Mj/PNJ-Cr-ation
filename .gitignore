@@ -1,0 +1,9 @@
+*.xlsx
+*.zip
+Visages*.json
+Cockpit*.json
+__pycache__/
+.openai/
+dist/
+*.bak
+.DS_Store
