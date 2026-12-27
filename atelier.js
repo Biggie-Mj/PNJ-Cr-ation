@@ -9,7 +9,7 @@ function stateLabel(msg,fail=false){
 function remember(){
   if(!db||!ready||unsafe)return
   const copy=pendingCopy;pendingCopy=null
-  const snapshot={all,context,selected:p?.id,journal,companies,ties,weights:Object.fromEntries(engine.populations)}
+  const snapshot={portraitSet:2,all,context,selected:p?.id,journal,companies,ties,weights:Object.fromEntries(engine.populations)}
   try{
     const tx=db.transaction('galerie','readwrite'), store=tx.objectStore('galerie')
     const get=store.get('version04')

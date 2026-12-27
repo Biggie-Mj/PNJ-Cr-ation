@@ -12,16 +12,33 @@ async function enableOffline(){
  try{
    if(!('serviceWorker' in navigator))return offlineMessage('Le navigateur ne permet pas la mise en cache hors ligne ici.')
    const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
-   const timer=setTimeout(()=>offlineMessage(unavailable),12000)
-   await navigator.serviceWorker.ready
-   clearTimeout(timer)
-   if(!reg.active)throw Error()
-   offlineMessage('Application disponible hors ligne sur cet appareil.')
+   // Une ancienne version peut encore contrôler la page pendant le téléchargement.
+   let timer
+   const complete=async()=>{
+    const active=await navigator.serviceWorker.ready
+    if(!active.active)throw Error('Installation incomplète')
+    const cacheName='visages:'+reg.scope+':0.7.0'
+    if(!await caches.has(cacheName))return false
+    const entries=await (await caches.open(cacheName)).keys()
+    return entries.length===32
+   }
+   const check=async()=>{
+    try{
+     if(await complete()){
+      clearTimeout(timer)
+      navigator.serviceWorker.removeEventListener('controllerchange',check)
+      offlineMessage('Application et illustrations disponibles hors ligne sur cet appareil.')
+     }
+    }catch{offlineMessage(unavailable)}
+   }
+   timer=setTimeout(()=>offlineMessage(unavailable),60000)
+   navigator.serviceWorker.addEventListener('controllerchange',check)
+   await check()
  }catch(error){offlineMessage(unavailable+' ('+error.name+')')}
 }
 function helpPanel(){
  const tips=onlineApp?'Sur iPhone ou iPad, ouvre cette adresse dans Safari et utilise Partager puis Sur l’écran d’accueil. Ouvre ensuite l’icône une première fois avec Internet et vérifie ici la disponibilité hors ligne.':'Pour installer l’application, utilise sa version en ligne.'
- return '<details><summary>Installation et transfert · 0.6</summary><p id="availability">'+esc(offlineHint)+'</p><p class="space">'+tips+'</p><p>Chaque navigateur et chaque installation ont leur propre galerie. Sur le premier appareil, sauvegarde le JSON dans Fichiers. Sur le second, choisis Restaurer pour récupérer cette version complète, ou Ajouter pour conserver les fiches locales déjà présentes.</p><p class="note">Le fichier JSON contient les secrets et les portraits. Garde-le privé.</p></details>'
+ return '<details><summary>Installation et transfert · 0.7</summary><p id="availability">'+esc(offlineHint)+'</p><p class="space">'+tips+'</p><p>Chaque navigateur et chaque installation ont leur propre galerie. Sur le premier appareil, sauvegarde le JSON dans Fichiers. Sur le second, choisis Restaurer pour récupérer cette version complète, ou Ajouter pour conserver les fiches locales déjà présentes.</p><p class="note">Le fichier JSON contient les secrets et les portraits. Garde-le privé.</p></details>'
 }
 function recoveryPanel(){
  if(!db||unsafe)return ''

@@ -33,3 +33,9 @@ La vue joueurs repart du portrait seul. Un masque remplace les initiales si aucu
 ## Entretien
 
 Les variables et les règles de composition sont dans [orfevre.css](orfevre.css). La fiche et la sélection des champs publics sont dans [scene.js](scene.js). Exécuter [les tests de la fiche](tests/scene.test.js) lors de toute modification des portraits, des onglets ou de la projection.
+
+## Atlas et album
+
+[atlas.js](atlas.js) relie les six planches de portraits et les vingt planches de paysages aux fiches. [atlas.css](atlas.css) adapte leur cadrage. Chaque planche géographique contient huit panoramas de haut en bas, dans l’ordre des identifiants GEO. Chaque planche de visages comprend seize cases de gauche à droite, sur quatre rangées.
+
+Conserver les identifiants et les positions existants lors des prochains ajouts. Un portrait source occupe environ 313 × 313 pixels et un panorama environ 887 × 222 pixels avant la petite marge de recadrage. Ces formats sont destinés à l’interface. Les arrière-plans restent assombris sous les textes. La projection aux joueurs exclut le lieu et la région du PNJ.

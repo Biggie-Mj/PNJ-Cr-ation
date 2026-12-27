@@ -1,18 +1,20 @@
 const scope=self.registration.scope
 const prefix='visages:'+scope+':'
-const cacheId=prefix+'0.6.0'
+const cacheId=prefix+'0.7.0'
 const at=s=>new URL(s,scope).href
-const bundle=['index.html','app.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png'].map(at)
+const art=['icons','faces','others','face20','face21','face22','face23',...Array.from({length:20},(_,i)=>'geo'+i)].map(f=>'art/'+f+'.webp')
+const bundle=['index.html','app.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png',...art].map(at)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
- const responses=await Promise.all(bundle.map(async url=>{
-  const response=await fetch(url===bundle[0]?scope:url,{cache:'reload',credentials:'same-origin'})
-  if(!response.ok||response.redirected)throw Error('Fichier indisponible')
-  if(url===bundle[0]&&!(await response.clone().text()).includes('name="visages-version" content="0.6"'))throw Error('Page inattendue')
-  if(url!==bundle[0]&&response.headers.get('content-type')?.includes('text/html'))throw Error('Ressource inattendue')
-  return response
- }))
  const cache=await caches.open(cacheId)
- await Promise.all(bundle.map((url,i)=>cache.put(url,responses[i])))
+ for(let i=0;i<bundle.length;i+=4){
+  await Promise.all(bundle.slice(i,i+4).map(async url=>{
+   const response=await fetch(url===bundle[0]?scope:url,{cache:'reload',credentials:'same-origin'})
+   if(!response.ok||response.redirected)throw Error('Fichier indisponible')
+   if(url===bundle[0]&&!(await response.clone().text()).includes('name="visages-version" content="0.7"'))throw Error('Page inattendue')
+   if(url!==bundle[0]&&response.headers.get('content-type')?.includes('text/html'))throw Error('Ressource inattendue')
+   await cache.put(url,response)
+  }))
+ }
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
@@ -26,6 +28,10 @@ self.addEventListener('fetch',event=>{
  const key=url.href===scope?bundle[0]:url.href
  if(!bundle.includes(key))return
  event.respondWith((async()=>{
+  if(art.some(path=>at(path)===key)){
+   const saved=await (await caches.open(cacheId)).match(key)
+   if(saved)return saved
+  }
   try{
    const response=await fetch(event.request)
    if(response.status<500)return response

@@ -31,9 +31,9 @@ function play(){
  <button class="playerBtn" onclick="publicView()" aria-label="Montrer aux joueurs">${ico('eye')} Vue joueurs</button>
  </div>
  ${sheetTabs()}
- <article class="stage w${world(p.GEO)}">
+ <article class="stage">
   <div class="frontispiece">
-   <div class="horizon" aria-hidden="true"></div>
+   <div class="horizon" aria-hidden="true">${vista(p.GEO)}</div>
    <div class="plateIdentity">
     <button class="artWindow" onclick="picture()" aria-label="Choisir le portrait">${thumb(p,'actor')}<i>${ico('pen')}</i></button>
     <div class="legendName"><span class="cap">${esc(flag||'Personnage')}</span>

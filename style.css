@@ -28,7 +28,7 @@ header{background:#071418f7;border-bottom:1px solid var(--edge);position:relativ
 main:not(:empty),#collection{margin-top:28px}
 .cover,.hero,.scene,.tile,.illbtn,.card,details{border:1px solid var(--edge);position:relative;border-radius:13px;background:#102127}
 .cover,.hero,.tile,.illbtn,.scene{overflow:hidden;isolation:isolate}
-.cover{background:linear-gradient(90deg,#03131899,transparent 66%),var(--hero) 50% 42%/cover;min-height:305px;aspect-ratio:3.26;display:flex;align-items:center;border-color:#967848;box-shadow:0 12px 36px #0005}
+.cover{background:#09171c;min-height:305px;aspect-ratio:3.26;display:flex;align-items:center;border-color:#967848;box-shadow:0 12px 36px #0005}
 .cover::before,.hero::after{content:'';position:absolute;inset:7px;border:1px solid #d4ae6e55;pointer-events:none;border-radius:8px;z-index:1}
 .intro{padding:24px 0 24px 5.2%;width:54%;position:relative}
 .cap{font-size:11px;font-weight:650;letter-spacing:.145em;text-transform:uppercase;line-height:1.45;color:var(--gold)}
@@ -62,8 +62,8 @@ main:not(:empty),#collection{margin-top:28px}
 .tiletext b{font:clamp(16px,1.4vw,20px)/1.25 var(--serif);color:#fff3dc}
 .tiletext small{font-size:13px;color:#d9b677;margin-top:3px}
 .favorite{position:absolute;top:8px;left:8px;width:30px;text-align:center;line-height:30px;border-radius:50%;font-size:18px;background:#112022c4;color:var(--gold)}
-.scene::before{content:'';position:absolute;inset:0;background-image:var(--worlds);background-size:202% 202%;background-position:var(--pos);z-index:-2}
-.w0{--pos:0 0}.w1{--pos:100% 0}.w2{--pos:0 100%}.w3{--pos:100% 100%}
+
+
 .places .scene,.asideinfo .scene{display:flex;align-items:end;text-align:left;aspect-ratio:1.8;padding:0;border-color:#a38854a1;box-shadow:0 5px 25px #0003}
 .scene>span{display:block;width:100%;padding:35px 14px 14px;background:linear-gradient(transparent,#071317f2);font:20px var(--serif);color:#fff4dd}
 .toolbar .locale{margin-left:auto}
@@ -134,7 +134,7 @@ main:not(:empty),#collection{margin-top:2px}.brand svg{height:42px;width:34px}.b
 .gold{font-size:14px;min-height:41px;padding:9px 14px;gap:6px}
 #navigation{position:fixed;bottom:0;left:0;width:100%;height:calc(64px + env(safe-area-inset-bottom));padding:0 4vw env(safe-area-inset-bottom);background:#091a20fa;border-top:1px solid var(--edge);justify-content:space-between;gap:0;box-shadow:0 -4px 20px #0005}
 .navbtn{flex-direction:column;gap:4px;font-size:12px;padding:0 3px;min-width:55px}.navbtn.active::before{display:none}.navbtn.active::after{top:0}.navbtn .symbol{display:block;width:22px;height:22px}
-.cover{aspect-ratio:1.65;min-height:244px;background-position:65% center;background-image:linear-gradient(90deg,#031318d1,transparent 71%),linear-gradient(0deg,#020a10bb,transparent 45%),var(--hero)}
+.cover{aspect-ratio:1.65;min-height:244px;background-position:65% center;background-color:#09171c}
 .spark{display:none}.intro{width:100%;padding:20px}.cover h1{font-size:clamp(39px,8.6vw,57px);margin:18px 0 22px}.rune{font-size:8px;letter-spacing:.13em;gap:6px}.rune:before{width:14px}
 .locale{padding:0 8px;gap:5px}.locale select{font-size:16px;max-width:60vw;width:183px}.cap{letter-spacing:.12em}
 .choices{margin-top:12px;gap:9px}.illbtn{padding:9px 6px;min-height:74px;gap:7px}.paint{width:clamp(42px,12vw,62px)}
@@ -173,7 +173,7 @@ dialog .top{background:linear-gradient(100deg,#123034,#0f2328)}dialog .top .pain
 @media(max-width:700px){.duo{padding:11px 8px;gap:8px}.duo span{font-size:17px}.duo small{font-size:11px}.duo svg:last-child{display:none}.duo svg:first-child{width:19px}.encounter{gap:9px;margin:10px 0}nav{gap:5px}nav button{font-size:13px}nav button .symbol{display:none}}
 @media(max-width:365px){nav button{font-size:12px}.weight:not([hidden]){font-size:14px;grid-template-columns:minmax(0,1fr) 60px 60px}.weight output{font-size:12px}.duo small{display:none}.duo span{font-size:15px}.bond{padding:10px}.bond .row{flex-wrap:wrap}.bond .person{flex-basis:100%}}
 .weight[hidden]{display:none!important}
-.crest{background-image:linear-gradient(140deg,#172d31a8,#071a21ce),var(--worlds);background-size:cover,203% 203%;background-position:center,var(--pos);text-shadow:0 2px 6px #000}
+.crest{text-shadow:0 2px 6px #000}
 .crest.painting{font-size:clamp(30px,4vw,48px)}
 .duo .sigil,.sigil{width:46px;height:46px;flex-shrink:0;filter:drop-shadow(0 1px 5px #55c5a72e)}
 @media(max-width:700px){.duo .sigil,.sigil{width:30px;height:30px}.duo{gap:6px;padding:8px 6px}.duo span{font-size:16px}}

@@ -1,4 +1,12 @@
-# Audit de publication · Visages 0.6
+# Audit de publication · Visages 0.7
+
+## Contrôles de la version 0.7
+
+- Les 160 identifiants géographiques correspondent à 160 cadrages distincts dans 20 planches. Vérification des correspondances en page d’accueil et dans les fiches. Le filtre Aussirath inclut les 25 entrées du continent, de ses sites et de ses îles.
+- Les 96 positions de portrait sont accessibles. Les 84 combinaisons de peuple et liste de prénoms ont au moins un choix automatique. Les choix explicites et les photos gardent la priorité. Le test de migration porte aussi sur les anciens portraits automatiques.
+- Dans Chromium, reprise des deux fiches de test de la version précédente, filtre Toundra, sélection des Fours de Nacre, improvisation et ouverture de l’album complet.
+- Simulation de la mise en cache des 32 ressources publiques et lecture hors connexion de la page, d’un panorama et d’une planche de portraits. Les données privées restent hors du cache de l’application.
+- L’essai physique sur iPhone ou iPad et la validation de chaque interprétation artistique par le MJ restent à faire.
 
 ## Contrôles de la version 0.6
 

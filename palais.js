@@ -20,11 +20,6 @@ const glyphs={
 }
 const ico=k=>'<svg class="symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphs[k]+'"/></svg>'
 const artIcon=i=>'<span aria-hidden="true" class="paint paint'+i+'"></span>'
-const paintings=['Camp du Dernier Feu','Cour impériale','Sharn','Forlin']
-function world(loc){
- let n=locales.indexOf(loc)+1
- return n>=136||[90,91,92,108].includes(n)?0:n>=127?1:n===115||[41,42,43,70,71,72,73,84,106].includes(n)?3:2
-}
 function go(place){
 
  if(!ready)return
@@ -39,38 +34,16 @@ function head(){
  $('quick').innerHTML=ico('die')+'Improviser'
  document.body.dataset.view=view
 }
-const likeness={
+const formerLooks={
  Humain:[[1,3],[0,2]],'Humain d’Aen':[[14],[15]],'Humain de Sarlona':[[14,1],[15,2]],Elfe:[[5],[4]],Khoravar:[[5],[4]],'Haut-elfe':[[5],[4]],'Elfe des bois':[[5],[4]],Drow:[[7],[6]],'Shadar-kai':[[7],[6]],Nain:[[8],[9]],Gobelin:[[10],[10]],Orque:[[11],[11]],Forgelier:[[12,13],[12,13]],Kobold:[[16],[16]],Drakéide:[[17],[17]],Aarakocra:[[18],[18]],Tortle:[[19],[19]],Minotaure:[[20],[20]],Gnoll:[[21],[21]],Tabaxi:[[22],[22]],Illithid:[[23],[23]],Hobgobelin:[[24],[]],Changelin:[[],[25]],Tieffelin:[[],[26]],Gnome:[[27],[]],Halfelin:[[28],[29]],Féral:[[],[30]],Goliath:[[31],[]]
-}
-const validFace=i=>Number.isInteger(i)&&i>=0&&i<32
-function faceId(q){
- if(validFace(q.folio)||q.folio===-1)return q.folio
- const a=likeness[q.group]?.[q.sex==='Féminin'?1:0]||[]
- return a.length?engine.picker(q.seed||q.id)(a):-1
-}
-function distinguish(items){
- const taken=new Set()
- for(const q of items){
-   const i=faceId(q)
-   if(i<0)continue
-   if(taken.has(i))q.folio=likeness[q.group][q.sex==='Féminin'?1:0].find(x=>!taken.has(x))??-1
-   taken.add(faceId(q))
- }
-}
-function face(i,cls=''){
- const index=i%16
- return '<span class="artface '+cls+'" style="background-image:var(--'+(i<16?'faces':'others')+');background-position:'+((index%4)*100/3)+'% '+(Math.floor(index/4)*100/3)+'%"></span>'
 }
 function thumb(q,cls){
  if(q.photo)return '<img alt="" class="'+cls+'" src="'+esc(q.photo)+'">'
  const i=faceId(q)
  if(validFace(i))return face(i,cls)
- return '<span class="crest w'+world(q.GEO)+' '+cls+'">'+esc((q.name||'?').split(' ').map(x=>x[0]).slice(0,2).join(''))+'</span>'
+ return '<span class="crest '+cls+'">'+esc((q.name||'?').split(' ').map(x=>x[0]).slice(0,2).join(''))+'</span>'
 }
 function setFace(i){save();delete p.photo;p.folio=i;closeBox();refresh()}
-function albums(){
- return '<div class="cap">Les portraits de l’atelier</div><div class="album">'+Array.from({length:32},(_,i)=>'<button class="'+(faceId(p)===i&&!p.photo?'selected':'')+'" aria-label="Portrait '+(i+1)+'" onclick="setFace('+i+')">'+face(i)+'</button>').join('')+'</div><button class="wide" onclick="setFace(-1)">Afficher les initiales</button>'
-}
 function locationRow(){
  return '<label class="locale">'+ico('pin')+'<span>Lieu actif</span><select id="where" aria-label="Lieu actif" onchange="changePlace(this.value)">'+opt(locales,context)+'</select></label>'
 }
@@ -80,8 +53,8 @@ function buttonArt(i,label,sub,action){return `<button class="illbtn" onclick="$
 const archetypes=[['Humain','Féminin'],['Forgelier','Masculin'],['Nain','Masculin'],['Elfe','Féminin'],['Humain d’Aen','Masculin'],['Gobelin','Masculin'],['Drow','Féminin'],['Kobold','Masculin'],['Gnome','Masculin'],['Drakéide','Masculin'],['Halfelin','Féminin'],['Khoravar','Masculin'],['Tabaxi','Féminin'],['Aarakocra','Masculin'],['Nain','Féminin'],['Féral','Féminin'],['Humain','Masculin'],['Tortle','Masculin']]
 function refill(){
  let a=archetypes.slice()
- if(world(context)===1)a.unshift(['Humain d’Aen','Féminin'])
- if(world(context)===3)a.unshift(['Elfe des bois','Masculin'])
+ if(atlasEntry(context)?.region==='Aen')a.unshift(['Humain d’Aen','Féminin'])
+ if(['Forlin','Forêt des Tours','Greenheart'].includes(context))a.unshift(['Elfe des bois','Masculin'])
  proposals=[]
  for(let i=0;i<6;i++){
    let [group,sex]=a[(i+draw*6)%a.length]
@@ -108,12 +81,12 @@ function front(){
  if(!proposals.length)refill()
  const recent=all.filter(x=>!x.arch).sort((a,b)=>b.touch-a.touch).slice(0,6)
  const picks=recent.length?headings('Derniers personnages','<button class="link" onclick="gallery()">Tout voir '+ico('next')+'</button>')+'<div class="rack">'+recent.map(q=>tile(q,'use(roster()['+all.indexOf(q)+'])')).join('')+'</div>':''
- return `<section class="cover"><div class="intro"><div class="cap rune">Eberron &nbsp; ◆ &nbsp; Carnet du maître</div><h1>Qui entre<br><em>en scène ?</em></h1>${locationRow()}</div><div class="spark"></div></section>
+ return `<section class="cover">${vista(context)}<div class="intro"><div class="cap rune">Eberron &nbsp; ◆ &nbsp; ${esc(atlasEntry(context)?.region||"Carnet du maître")}</div><h1>Qui entre<br><em>en scène ?</em></h1>${locationRow()}</div><button class="openAtlas" onclick="openAtlas()">${ico("book")} Atlas des lieux</button></section>
  <div class="choices">${buttonArt(0,'Improviser','Un PNJ en un geste','newNpc()')}${buttonArt(1,'Sur mesure','Créer une fiche','create()')}${buttonArt(2,'Galerie',all.length?all.length+' fiche'+(all.length>1?'s':''):'Mes personnages','gallery()')}${buttonArt(3,'Sauvegardes','Importer et exporter','settings()')}</div>
  ${encounterTools()}${campaignStrip()}${picks}${headings('Rencontres possibles','<button class="link" onclick="draw++;refill();render()">'+ico('refresh')+' Renouveler</button>')}
  <div class="rack">${proposals.map((q,i)=>tile(q,'preview('+i+')')).join('')}</div>
- ${headings('Changer de décor')}
- <div class="places">${paintings.map((name,i)=>`<button class="scene w${i}" onclick="changePlace(paintings[${i}]);scrollTo({top:0,behavior:'smooth'})"><span>${name}</span></button>`).join('')}</div>`
+ ${headings('Changer de décor','<button class="link" onclick="openAtlas()">Les 160 lieux '+ico('next')+'</button>')}
+ <div class="places">${suggestions(context).map(name=>landscapeCard(atlasEntry(name))).join('')}</div>`
 }
 function archiveView(){
  $('collection').hidden=false;teamToolbar()
@@ -133,11 +106,11 @@ function sheet(){
  if(tab===0)return play()
  const same=all.filter(q=>q!==p&&!q.arch&&q.GEO===p.GEO).slice(0,5)
  return `<div class="toolbar row spread"><button class="link" onclick="gallery()">${ico('back')} Galerie</button>${locationRow()}</div>
- <div class="hero scene w${world(p.GEO)}"><button class="porthole" aria-label="Choisir le portrait" onclick="picture()">${thumb(p,'portrait')}<i>${ico('pen')}</i></button><div class="info"><span class="cap">${esc(p.GEO||'Sans lieu')} · ${esc(p.arch?'Archivé':p.status||'Import')}</span><h1>${esc(p.name)}</h1><p>${esc([p.MET,p.group,p.origin].filter(Boolean).join(' · '))}</p></div><button class="fave ${p.star?'lit':''}" aria-label="Favori" onclick="save();p.star=!p.star;render()">${ico('star')}</button></div>
+ <div class="hero scene">${vista(p.GEO)}<button class="porthole" aria-label="Choisir le portrait" onclick="picture()">${thumb(p,'portrait')}<i>${ico('pen')}</i></button><div class="info"><span class="cap">${esc(p.GEO||'Sans lieu')} · ${esc(p.arch?'Archivé':p.status||'Import')}</span><h1>${esc(p.name)}</h1><p>${esc([p.MET,p.group,p.origin].filter(Boolean).join(' · '))}</p></div><button class="fave ${p.star?'lit':''}" aria-label="Favori" onclick="save();p.star=!p.star;render()">${ico('star')}</button></div>
   ${companyOf(p)?'<button class="wide bannerChip" onclick="tab=3;render()">'+ico('people')+esc(companyOf(p).name)+' · '+esc(p.duty)+' '+ico('next')+'</button>':''}
  ${sheetTabs()}
  <div class="dossier"><div class="content">${[play,prep,memory,network,cockpit][tab]()}<div class="row wrap tools">${badges()}</div><p class="note">Tirage ${esc(p.seed||'importé')} · Les propositions restent à valider en jeu.</p></div>
- <aside><div class="card asideinfo"><span class="cap">Lieu de rencontre</span><div class="scene w${world(p.GEO)}"><span>${esc(p.GEO||'Sans lieu')}</span></div><p class="cap">Intrigue</p><h3>${esc(p.theme||'À définir')}</h3><div class="space">${esc(p.ATT)}</div><button class="wide" onclick="note()">＋ Rencontre</button></div>
+ <aside><div class="card asideinfo"><span class="cap">Lieu de rencontre</span><div class="scene">${vista(p.GEO)}<span>${esc(p.GEO||'Sans lieu')}</span></div><p class="cap">Intrigue</p><h3>${esc(p.theme||'À définir')}</h3><div class="space">${esc(p.ATT)}</div><button class="wide" onclick="note()">＋ Rencontre</button></div>
  ${same.length?'<h3>Au même endroit</h3>'+same.map(q=>'<button class="person" onclick="use(roster()['+all.indexOf(q)+'])">'+thumb(q,'med')+'<span>'+esc(q.name)+'<small>'+esc(q.MET)+'</small></span></button>').join(''):''}</aside></div>`
 }
 function render(){

@@ -56,7 +56,7 @@ function webMap(){
  return `<div class="mapfilters"><select aria-label="Centrer sur le personnage" id="focusPerson" onchange="jumpTo(+this.value)">${personSelect(p)}</select>
  <select aria-label="Filtrer les relations" id="kindOfTie" onchange="kindOfTie=this.value;pageOfMap=0;render()"><option value="">Tous les liens</option>${optionsFor(parties.types.map(x=>x[0]),kindOfTie===''?-1:Number(kindOfTie))}</select></div>
  <div class="mapgrid"><div>
- <div class="constellation w${world(p.GEO)}">
+ <div class="constellation">${vista(p.GEO)}
  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#dac181" stroke-width=".18" opacity=".32"><ellipse cx="50" cy="50" rx="37" ry="36"/><ellipse cx="50" cy="50" rx="39" ry="38" stroke-dasharray=".6 1.5"/><circle cx="50" cy="50" r="20"/></g>${cross}${rays}</svg>
  ${people.map((q,i)=>`<button class="orb ${!i?'sun':''}" style="left:${xy[i][0]}%;top:${xy[i][1]}%" aria-label="${i?'Centrer sur':'Ouvrir la fiche de'} ${esc(q.name)}" onclick="${i?'jumpTo('+personIdx(q)+')':'sheetFrom('+personIdx(q)+',3)'}">${thumb(q,'sphere')}<span class="orbtitle">${esc(q.name)}</span></button>`).join('')}
  ${trail.length?`<button class="trace" aria-label="Centre précédent" onclick="jumpTo(personIdx(byPerson(trail.pop())),true)">${ico('back')}</button>`:''}</div>

@@ -65,7 +65,7 @@ dialog::backdrop{background:#010a10c7}
 .frontispiece{position:relative;min-height:clamp(310px,31vw,394px);display:flex;flex-direction:column;justify-content:center;isolation:isolate;padding:36px 0}
 .horizon,.frontispiece:before{position:absolute;inset:0}
 .horizon{z-index:-3;overflow:hidden}
-.horizon:before{content:'';position:absolute;inset:0;background:var(--worlds) var(--pos)/202% 202%;opacity:.8}
+.horizon{opacity:.9}
 .frontispiece:before{content:'';z-index:-2;background:linear-gradient(0deg,#0e1c21,transparent 70%),linear-gradient(90deg,transparent 5%,#0a1a1ff7 42%,#08151cc7 75%,#09161a90)}
 .artWindow{position:absolute;top:0;bottom:0;left:0;width:45%;overflow:hidden;margin:0;padding:0;border:0;border-radius:0;background:none;text-align:left;mask-image:linear-gradient(90deg,#000 69%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 69%,transparent 100%)}
 .actor{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1;object-fit:cover;transform:translateY(-42%)}
@@ -184,4 +184,3 @@ dialog::backdrop{background:#010a10c7}
  .spoken{padding:5px 14px 11px}.plateIdentity{min-height:160px}
  .folds{grid-template-columns:1fr}.cover .rune.cap{font-size:10px}
 }
-

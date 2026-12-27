@@ -1,8 +1,16 @@
-# Visages · L’Atelier du MJ 0.6
+# Visages · L’Atelier du MJ 0.7
 
 Application web de création et de suivi de PNJ pour Eberron. Le code, les illustrations et le registre de génération sont publics. Les personnages créés, le journal et les portraits personnels restent dans le stockage du navigateur. Les exports de jeu contiennent des informations destinées au MJ. Conserve-les en dehors du dépôt.
 
-## Nouveautés de la version 0.6
+## Atlas et portraits · 0.7
+
+**Atlas des lieux** ouvre 160 panoramas classés selon les 33 catégories du registre. La recherche accepte « oeil », « zul'khar » ou un nom de région. Sélectionne « Aussirath » pour retrouver ses 25 entrées, y compris les îles et les cinq sites de la Toundra. Touche un paysage pour en faire le lieu des prochains tirages. Les anciens PNJ gardent leur lieu.
+
+**Choisir le portrait** ouvre les illustrations du peuple du PNJ. Le sélecteur permet de changer de peuple pour parcourir les 96 portraits, sans modifier la fiche. Les 42 peuples disposent d’au moins un portrait automatique pour chacune des deux listes de prénoms. Les six modèles forgeliers et les deux illithids peuvent servir aux deux listes. Un kobold des territoires qorrashi reçoit un portrait blanc en tenue polaire.
+
+**Mise à jour**. Sur la même adresse et dans le même navigateur, les personnages qui avaient déjà un portrait conservent leur apparence. Un ancien choix automatique susceptible de changer devient un choix fixe. Pour revenir au tirage actuel, touche « Portrait automatique ». Fais une sauvegarde JSON avant toute restauration. Le menu Sauvegardes → Installation et transfert confirme la fin du téléchargement des illustrations.
+
+## Fiche en jeu · 0.6
 
 La [charte graphique](CHARTE.md) unifie les menus, les dialogues et les fiches. Dans **En jeu**, touche la réplique, l’objectif, la voix ou le geste pour les modifier. Le bandeau de personnages permet de passer aux autres membres du groupe ou, pour un personnage indépendant, aux autres PNJ du lieu.
 
@@ -49,9 +57,10 @@ node tests/chronique.test.js
 node tests/scene.test.js
 sh release.sh
 node tests/publication.test.js
+node tests/atlas.test.js
 ```
 
-La version à héberger est dans dist. Pour déployer depuis la racine du dépôt, copie aussi dist/index.html vers index.html et actualise la version du cache dans sw.js lors de chaque mise à jour. Pour réimporter un classeur de même structure avec Python 3, utilise une copie et conserve le registre antérieur. Les identifiants et découpages culturels du modèle v3 doivent rester stables.
+La version à héberger est dans dist avec son sous-dossier art. Pour obtenir un fichier HTML autonome qui intègre toutes les illustrations, lance `node build.js Visages.html`. Pour exporter les 256 illustrations en PNG individuels dans un nouveau dossier, installe ImageMagick 7 et lance `node export-art.js Illustrations` en dehors de tout dossier de publication. Les exports utilisent la résolution des vignettes du jeu. Pour déployer depuis la racine du dépôt, copie aussi dist/index.html vers index.html et actualise la version du cache dans sw.js lors de chaque mise à jour. Pour réimporter un classeur de même structure avec Python 3, utilise une copie et conserve le registre antérieur. Les identifiants et découpages culturels du modèle v3 doivent rester stables.
 
 ```sh
 python3 importer.py Registre_des_noms_Eberron.xlsx registre.json
@@ -61,17 +70,18 @@ node tests/chronique.test.js
 node tests/scene.test.js
 sh release.sh
 node tests/publication.test.js
+node tests/atlas.test.js
 ```
 
 Le fichier .gitignore exclut les exportations Visages et Cockpit nommées par défaut. Vérifie les fichiers avant chaque publication.
 
-## Interface Orfèvre 0.4
+## Repères dans l’interface
 
 Accueil présente six propositions par lieu. Choisir une carte ouvre son aperçu. Ajouter à ma galerie crée une fiche sauvegardée. Le bouton Improviser crée directement la fiche. Dans Galerie, bascule entre mosaïque et liste. Les archives de PNJ se trouvent dans le menu de tri. Les sauvegardes se gèrent depuis Sauvegardes ou la sacoche de l’accueil.
 
-Touche le portrait de la fiche pour changer de visage. Les 32 illustrations sont des propositions visuelles réutilisables. Les peuples sans portrait adapté utilisent des initiales. Le champ folio mémorise une sélection manuelle de 0 à 31, ou -1 pour les initiales. Une image personnelle prend le dessus. L’option Portrait automatique supprime le choix manuel et la copie locale de la photo. Vérifie le résultat avant tout partage avec les joueurs.
+Touche le portrait de la fiche pour changer de visage. Les 96 illustrations sont réutilisables. Lorsque les visages adaptés sont épuisés dans un groupe, les initiales distinguent les membres restants. Le champ folio mémorise une sélection de 0 à 95 ou -1 pour les initiales. Une image personnelle prend le dessus. L’option Portrait automatique supprime le choix manuel et la copie locale de la photo. Vérifie le résultat avant tout partage avec les joueurs.
 
-Les quatre paysages évoquent des familles de décors. Ils ne constituent pas une représentation géographique exacte des 160 lieux. Le fichier palais.js gère les cartes et la navigation. Les illustrations originales sont embarquées dans art/ au format WebP. La construction les intègre directement à la page sans requête réseau. Les animations respectent le réglage de réduction des mouvements.
+Les 160 peintures évoquent les lieux du registre. Les détails architecturaux et les couleurs relèvent de l’interprétation artistique. Un lieu libre sans correspondance utilise un fond neutre.
 
 ## Groupes et relations
 
@@ -93,7 +103,7 @@ Les modèles sont dans collectifs.js et les formulaires de gestion dans liens.js
 
 ## Suivi de campagne · 0.4
 
-Avant de changer de version, enregistre une copie JSON dans Sauvegardes. La version 0.4 utilise son propre emplacement dans IndexedDB. Au premier lancement sur la même origine, elle lit la galerie locale antérieure si elle est visible. Les versions 0.4, 0.5 et 0.6 utilisent le même stockage sur une origine commune. Les versions antérieures évoluent séparément. Si la galerie est vide, utilise Sauvegardes et choisis le fichier JSON de la version précédente. Le mode Ajout conserve les fiches et les événements qui portent déjà un identifiant connu. Il ne fusionne pas deux modifications d’une même fiche. Restaurer remplace toute la galerie. La version 0.3 ne peut pas lire les sauvegardes 0.4.
+Avant de changer de version, enregistre une copie JSON dans Sauvegardes. La version 0.4 utilise son propre emplacement dans IndexedDB. Au premier lancement sur la même origine, elle lit la galerie locale antérieure si elle est visible. Les versions 0.4, 0.5, 0.6 et 0.7 utilisent le même stockage sur une origine commune. Les versions antérieures évoluent séparément. Si la galerie est vide, utilise Sauvegardes et choisis le fichier JSON de la version précédente. Le mode Ajout conserve les fiches et les événements qui portent déjà un identifiant connu. Il ne fusionne pas deux modifications d’une même fiche. Restaurer remplace toute la galerie. La version 0.3 ne peut pas lire les sauvegardes 0.4.
 
 ### En cours de séance
 

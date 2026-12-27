@@ -5,7 +5,7 @@
 .mapfilters{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin:14px 0}.datepair{grid-template-columns:repeat(2,minmax(0,1fr))}.datepair label,.mapgrid>*{min-width:0}
 .mapgrid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
 .constellation{width:100%;aspect-ratio:1.16;position:relative;isolation:isolate;border-radius:20px;overflow:hidden;border:1px solid #92774a;background:#061317;box-shadow:inset 0 0 0 5px #0f2528,inset 0 0 0 6px #88784a88}
-.constellation:before{content:"";position:absolute;inset:7px;z-index:-1;background:radial-gradient(ellipse,#0c2123ad,#061518da 68%,#061215e0),var(--worlds) var(--pos)/202% 202%;border-radius:14px}
+.constellation:before{content:"";position:absolute;inset:7px;z-index:-1;background:radial-gradient(ellipse,#0c2123ad,#061518da 68%,#061215e0);border-radius:14px}
 .constellation>svg{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
 .orb{position:absolute;transform:translate(-50%,-50%);width:24%;background:none;border:none;padding:0;display:grid;justify-items:center;gap:5px}
 .orb:active{transform:translate(-50%,-50%) scale(.98)}.sphere{width:clamp(46px,6.6vw,86px);object-fit:cover;aspect-ratio:1;border-radius:50%;border:2px solid #e6ca8d;box-shadow:0 0 0 3px #102227,0 0 0 4px #b69458aa,0 3px 14px #000b;font-size:19px}
