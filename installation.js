@@ -17,10 +17,10 @@ async function enableOffline(){
    const complete=async()=>{
     const active=await navigator.serviceWorker.ready
     if(!active.active)throw Error('Installation incomplète')
-    const cacheName='visages:'+reg.scope+':0.7.0'
+    const cacheName='visages:'+reg.scope+':0.8.0-preview3'
     if(!await caches.has(cacheName))return false
     const entries=await (await caches.open(cacheName)).keys()
-    return entries.length===32
+    return entries.length===32+inkRows.length*2
    }
    const check=async()=>{
     try{
@@ -38,7 +38,7 @@ async function enableOffline(){
 }
 function helpPanel(){
  const tips=onlineApp?'Sur iPhone ou iPad, ouvre cette adresse dans Safari et utilise Partager puis Sur l’écran d’accueil. Ouvre ensuite l’icône une première fois avec Internet et vérifie ici la disponibilité hors ligne.':'Pour installer l’application, utilise sa version en ligne.'
- return '<details><summary>Installation et transfert · 0.7</summary><p id="availability">'+esc(offlineHint)+'</p><p class="space">'+tips+'</p><p>Chaque navigateur et chaque installation ont leur propre galerie. Sur le premier appareil, sauvegarde le JSON dans Fichiers. Sur le second, choisis Restaurer pour récupérer cette version complète, ou Ajouter pour conserver les fiches locales déjà présentes.</p><p class="note">Le fichier JSON contient les secrets et les portraits. Garde-le privé.</p></details>'
+ return '<details><summary>Installation et transfert · 0.8-preview3</summary><p id="availability">'+esc(offlineHint)+'</p><p class="space">'+tips+'</p><p>Chaque navigateur et chaque installation ont leur propre galerie. Sur le premier appareil, sauvegarde le JSON dans Fichiers. Sur le second, choisis Restaurer pour récupérer cette version complète, ou Ajouter pour conserver les fiches locales déjà présentes.</p><p class="note">Le fichier JSON contient les secrets et les portraits. Garde-le privé.</p></details>'
 }
 function recoveryPanel(){
  if(!db||unsafe)return ''

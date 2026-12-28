@@ -1,4 +1,30 @@
-# Visages · L’Atelier du MJ 0.7
+# Visages · L’Atelier du MJ 0.8 en préparation
+
+## Portraits peints · Branche de travail
+
+Cette branche contient 693 illustrations individuelles sur les 1 215 prévues, dont les 27 pilotes validés. Les autres restent soumis au contrôle artistique. La version publiée conserve ses 96 portraits historiques.
+
+- Depuis l’accueil, ouvre **Portraits peints** pour explorer la collection. Filtre par peuple, apparence ou âge et cherche par métier, origine ou identifiant.
+- Dans la fiche d’un PNJ, touche **Portrait**, puis **Parcourir les 693 portraits peints**. Confirme ton choix sur l’aperçu. **Rétablir le portrait précédent** retrouve la photo ou le portrait historique conservé sur la fiche. Un nouveau portrait peint ne remplace jamais automatiquement une ancienne apparence.
+- Sauvegarde la galerie dans un fichier JSON avant tout changement d’appareil. Les portraits peints y sont référencés par leur identifiant stable. Une copie de Visages contenant la même illustration est nécessaire pour les afficher.
+
+### Fichiers et contrôles
+
+Le manifeste [bibliotheque.json](bibliotheque.json) relie les [portraits WebP](portraits) et leurs [miniatures](thumbnails). Les originaux individuels sont conservés à part. La majorité des WebP mesurent 418 × 418 pixels, trois corrections individuelles mesurent 768 × 768 et les miniatures 192 × 192.
+
+Le [catalogue](atelier/grilles.json) définit les 1 215 profils. Le [suivi des grilles](atelier/suivi.json) distingue production et validation. Les 522 emplacements de la [liste de reprise](atelier/reprise.json) sont regroupés en 58 planches de fabrication. Les [correspondances historiques](atelier/correspondances.json) sont indicatives.
+
+Depuis la racine, avec Node.js, ces commandes reconstruisent et vérifient la version d’essai localement.
+
+```sh
+sh release.sh
+cmp index.html dist/index.html
+for t in tests/*.test.js; do node "$t" || exit 1; done
+```
+
+Le contrôle des portraits vérifie les identifiants, les dimensions, les doublons binaires, les sauvegardes et la restauration. Le test du cache hors ligne utilise un navigateur simulé. La vérification sur iPad reste à faire avant publication.
+
+## Versions précédentes
 
 Application web de création et de suivi de PNJ pour Eberron. Le code, les illustrations et le registre de génération sont publics. Les personnages créés, le journal et les portraits personnels restent dans le stockage du navigateur. Les exports de jeu contiennent des informations destinées au MJ. Conserve-les en dehors du dépôt.
 
@@ -60,7 +86,7 @@ node tests/publication.test.js
 node tests/atlas.test.js
 ```
 
-La version à héberger est dans dist avec son sous-dossier art. Pour obtenir un fichier HTML autonome qui intègre toutes les illustrations, lance `node build.js Visages.html`. Pour exporter les 256 illustrations en PNG individuels dans un nouveau dossier, installe ImageMagick 7 et lance `node export-art.js Illustrations` en dehors de tout dossier de publication. Les exports utilisent la résolution des vignettes du jeu. Pour déployer depuis la racine du dépôt, copie aussi dist/index.html vers index.html et actualise la version du cache dans sw.js lors de chaque mise à jour. Pour réimporter un classeur de même structure avec Python 3, utilise une copie et conserve le registre antérieur. Les identifiants et découpages culturels du modèle v3 doivent rester stables.
+La version à héberger est dans dist avec ses sous-dossiers art, portraits et thumbnails. Pour obtenir un fichier HTML autonome qui intègre toutes les illustrations, lance `node build.js Visages.html`. Pour exporter les 256 illustrations historiques en PNG individuels dans un nouveau dossier, installe ImageMagick 7 et lance `node export-art.js Illustrations` en dehors de tout dossier de publication. Les exports utilisent la résolution des vignettes du jeu. Pour déployer depuis la racine du dépôt, copie aussi dist/index.html vers index.html et actualise la version du cache dans sw.js lors de chaque mise à jour. Pour réimporter un classeur de même structure avec Python 3, utilise une copie et conserve le registre antérieur. Les identifiants et découpages culturels du modèle v3 doivent rester stables.
 
 ```sh
 python3 importer.py Registre_des_noms_Eberron.xlsx registre.json

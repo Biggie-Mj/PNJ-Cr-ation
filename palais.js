@@ -38,12 +38,13 @@ const formerLooks={
  Humain:[[1,3],[0,2]],'Humain d’Aen':[[14],[15]],'Humain de Sarlona':[[14,1],[15,2]],Elfe:[[5],[4]],Khoravar:[[5],[4]],'Haut-elfe':[[5],[4]],'Elfe des bois':[[5],[4]],Drow:[[7],[6]],'Shadar-kai':[[7],[6]],Nain:[[8],[9]],Gobelin:[[10],[10]],Orque:[[11],[11]],Forgelier:[[12,13],[12,13]],Kobold:[[16],[16]],Drakéide:[[17],[17]],Aarakocra:[[18],[18]],Tortle:[[19],[19]],Minotaure:[[20],[20]],Gnoll:[[21],[21]],Tabaxi:[[22],[22]],Illithid:[[23],[23]],Hobgobelin:[[24],[]],Changelin:[[],[25]],Tieffelin:[[],[26]],Gnome:[[27],[]],Halfelin:[[28],[29]],Féral:[[],[30]],Goliath:[[31],[]]
 }
 function thumb(q,cls){
+ if(inkCurrent(q))return '<img class="'+cls+'" alt="" src="'+inkUrl(q.artId,['med','painting'].includes(cls))+'">'
  if(q.photo)return '<img alt="" class="'+cls+'" src="'+esc(q.photo)+'">'
  const i=faceId(q)
  if(validFace(i))return face(i,cls)
  return '<span class="crest '+cls+'">'+esc((q.name||'?').split(' ').map(x=>x[0]).slice(0,2).join(''))+'</span>'
 }
-function setFace(i){save();delete p.photo;p.folio=i;closeBox();refresh()}
+function setFace(i){save();delete p.artId;delete p.photo;p.folio=i;closeBox();refresh()}
 function locationRow(){
  return '<label class="locale">'+ico('pin')+'<span>Lieu actif</span><select id="where" aria-label="Lieu actif" onchange="changePlace(this.value)">'+opt(locales,context)+'</select></label>'
 }
@@ -83,6 +84,7 @@ function front(){
  const picks=recent.length?headings('Derniers personnages','<button class="link" onclick="gallery()">Tout voir '+ico('next')+'</button>')+'<div class="rack">'+recent.map(q=>tile(q,'use(roster()['+all.indexOf(q)+'])')).join('')+'</div>':''
  return `<section class="cover">${vista(context)}<div class="intro"><div class="cap rune">Eberron &nbsp; ◆ &nbsp; ${esc(atlasEntry(context)?.region||"Carnet du maître")}</div><h1>Qui entre<br><em>en scène ?</em></h1>${locationRow()}</div><button class="openAtlas" onclick="openAtlas()">${ico("book")} Atlas des lieux</button></section>
  <div class="choices">${buttonArt(0,'Improviser','Un PNJ en un geste','newNpc()')}${buttonArt(1,'Sur mesure','Créer une fiche','create()')}${buttonArt(2,'Galerie',all.length?all.length+' fiche'+(all.length>1?'s':''):'Mes personnages','gallery()')}${buttonArt(3,'Sauvegardes','Importer et exporter','settings()')}</div>
+ ${headings('Portraits peints','<button class="link" onclick="inkOpen()">Parcourir les '+inkRows.length+' portraits '+ico('next')+'</button>')}
  ${encounterTools()}${campaignStrip()}${picks}${headings('Rencontres possibles','<button class="link" onclick="draw++;refill();render()">'+ico('refresh')+' Renouveler</button>')}
  <div class="rack">${proposals.map((q,i)=>tile(q,'preview('+i+')')).join('')}</div>
  ${headings('Changer de décor','<button class="link" onclick="openAtlas()">Les 160 lieux '+ico('next')+'</button>')}

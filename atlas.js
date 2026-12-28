@@ -56,14 +56,14 @@ function choiceMarkup(group){
  const cards=group?ids:portraitGroups.flatMap(([,a])=>a)
  return cards.map(i=>{
    const title=(i===91?'Kobold qorrashi':portraitGroups.find(([,a])=>a.includes(i))[0])+' · '+(i+1)
-   const selected=active===i&&!p.photo
+   const selected=active===i&&!p.photo&&!inkCurrent(p)
    return `<button type="button" class="${selected?'selected':''}" aria-pressed="${selected}" aria-label="${esc(title)}" title="${esc(title)}" onclick="setFace(${i})">${face(i)}</button>`
  }).join('')
 }
 function albums(){
  const group=Object.hasOwn(likeness,p.group)?p.group:''
- return `<div class="row lead">${thumb(p,'portrait')}<div><h3>${esc(p.name)}</h3><small>${esc(p.group||'Personnage')} · ${p.photo?'Photo personnelle':p.folio===-1?'Initiales':validFace(p.folio)?'Portrait choisi':'Portrait automatique'}</small></div></div>
- <label>Les portraits de l’atelier<select id="faceGroup" onchange="$('album').innerHTML=choiceMarkup(this.value)"><option value="">Tous les portraits (${faceTotal})</option>${opt(portraitGroups.map(([g])=>g),group)}</select></label>
+ return `<div class="row lead">${thumb(p,'portrait')}<div><h3>${esc(p.name)}</h3><small>${esc(p.group||'Personnage')} · ${inkCurrent(p)?'Portrait peint · '+p.artId:p.photo?'Photo personnelle':p.folio===-1?'Initiales':validFace(p.folio)?'Portrait choisi':'Portrait automatique'}</small></div></div>
+ <label>Album historique · 96 portraits<select id="faceGroup" onchange="$('album').innerHTML=choiceMarkup(this.value)"><option value="">Tous les portraits (${faceTotal})</option>${opt(portraitGroups.map(([g])=>g),group)}</select></label>
  <div id="album" class="album">${choiceMarkup(group)}</div>
  <div class="row wrap"><button class="link" onclick="$('faceGroup').value='';$('album').innerHTML=choiceMarkup('')">Voir les ${faceTotal} portraits</button>
  <button class="link" onclick="setFace(-1)">Afficher les initiales</button></div>`

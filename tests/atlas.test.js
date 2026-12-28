@@ -1,7 +1,7 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict')
 const read=name=>fs.readFileSync(__dirname+'/../'+name,'utf8')
 const ctx=vm.createContext({console,assert,structuredClone,location:{protocol:'file:',hostname:''},document:{getElementById:()=>({})}})
-for(const code of ["const {groups,labels,banks,rep}="+read('registre.json'),...['moteur','collectifs','interface','atelier','palais','liens','chronique','campagne','installation','atlas','scene'].map(f=>read(f+'.js'))])vm.runInContext(code,ctx)
+for(const code of ["const {groups,labels,banks,rep}="+read('registre.json'),"const inkRows="+read('bibliotheque.json')+",inkMedia=null",read('portraits.js'),...['moteur','collectifs','interface','atelier','palais','liens','chronique','campagne','installation','atlas','scene'].map(f=>read(f+'.js'))])vm.runInContext(code,ctx)
 vm.runInContext(String.raw`
 assert.equal(atlasEntries.length,160)
 assert.equal(atlasRegions.length,33)

@@ -1,7 +1,7 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict')
 const read=name=>fs.readFileSync(__dirname+'/../'+name,'utf8')
 const ctx=vm.createContext({console,assert,structuredClone,location:{protocol:"file:",hostname:""},document:{getElementById:()=>({})}})
-for(const code of ["const {groups,labels,banks,rep}="+read('registre.json'),...['moteur','collectifs','interface','atelier','palais','liens','chronique','campagne','installation','atlas'].map(f=>read(f+'.js'))])vm.runInContext(code,ctx)
+for(const code of ["const {groups,labels,banks,rep}="+read('registre.json'),"const inkRows="+read('bibliotheque.json')+",inkMedia=null",read('portraits.js'),...['moteur','collectifs','interface','atelier','palais','liens','chronique','campagne','installation','atlas'].map(f=>read(f+'.js'))])vm.runInContext(code,ctx)
 vm.runInContext(`
 for(const place of locales){
  context=place;refill()
@@ -33,13 +33,17 @@ const sw=vm.createContext({URL,Response,fetch:async url=>{
 vm.runInContext(read('sw.js'),sw)
 async function test(){
  for(const k of ['install','activate'])await events[k]({waitUntil:p=>p})
- assert.equal(cache.size,32)
+ const ink=JSON.parse(read('bibliotheque.json'))
+ assert.equal(cache.size,32+ink.length*2)
+ for(const r of ink){
+  for(const path of [r.image,r.thumbnail])assert.ok(cache.has(scope+path),path)
+ }
  offline=true
- for(const url of [scope,scope+'index.html',scope+'art/geo19.webp',scope+'art/face23.webp']){
+ for(const url of [scope,scope+'index.html',scope+'art/geo19.webp',scope+'art/face23.webp',scope+ink[0].thumbnail,scope+ink.at(-1).image]){
   let promise;events.fetch({request:{url,method:'GET'},respondWith:p=>{promise=p}});const page=await promise
   assert.ok(page&&page.ok)
  }
  assert.equal(events.fetch({request:{url:scope+'galerie.json',method:'GET'},respondWith:()=>{throw Error('Interception non prévue')}}),undefined)
- console.log('Cache hors ligne simulé sur 32 ressources, racine et sous-dossier. Aucun fichier de galerie intercepté.')
+ console.log('Cache hors ligne simulé sur '+cache.size+' ressources, racine et sous-dossier. Aucun fichier de galerie intercepté.')
 }
 test().catch(e=>{console.error(e);process.exitCode=1})
