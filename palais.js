@@ -34,16 +34,12 @@ function head(){
  $('quick').innerHTML=ico('die')+'Improviser'
  document.body.dataset.view=view
 }
-const formerLooks={
- Humain:[[1,3],[0,2]],'Humain d’Aen':[[14],[15]],'Humain de Sarlona':[[14,1],[15,2]],Elfe:[[5],[4]],Khoravar:[[5],[4]],'Haut-elfe':[[5],[4]],'Elfe des bois':[[5],[4]],Drow:[[7],[6]],'Shadar-kai':[[7],[6]],Nain:[[8],[9]],Gobelin:[[10],[10]],Orque:[[11],[11]],Forgelier:[[12,13],[12,13]],Kobold:[[16],[16]],Drakéide:[[17],[17]],Aarakocra:[[18],[18]],Tortle:[[19],[19]],Minotaure:[[20],[20]],Gnoll:[[21],[21]],Tabaxi:[[22],[22]],Illithid:[[23],[23]],Hobgobelin:[[24],[]],Changelin:[[],[25]],Tieffelin:[[],[26]],Gnome:[[27],[]],Halfelin:[[28],[29]],Féral:[[],[30]],Goliath:[[31],[]]
-}
 function thumb(q,cls){
- if(q.photo)return '<img alt="" class="'+cls+'" src="'+esc(q.photo)+'">'
- const i=faceId(q)
- if(validFace(i))return face(i,cls)
+ const mode=portraitMode(q)
+ if(mode==='photo')return '<img alt="" class="'+cls+'" src="'+esc(q.photo)+'">'
+ if(mode==='arcane')return '<img alt="" class="'+cls+' arcanePortrait" src="'+esc(portraitSource(portraitFor(q)))+'" decoding="async" width="418" height="418">'
  return '<span class="crest '+cls+'">'+esc((q.name||'?').split(' ').map(x=>x[0]).slice(0,2).join(''))+'</span>'
 }
-function setFace(i){save();delete p.photo;p.folio=i;closeBox();refresh()}
 function locationRow(){
  return '<label class="locale">'+ico('pin')+'<span>Lieu actif</span><select id="where" aria-label="Lieu actif" onchange="changePlace(this.value)">'+opt(locales,context)+'</select></label>'
 }
@@ -65,7 +61,6 @@ function refill(){
    let q=engine.generate({place:context,group,sex,seed:context+'-folio-'+draw+'-'+i},[...proposals,...all])
    proposals.push(q)
  }
- distinguish(proposals)
 }
 function adopt(i){
  const q=proposals[i];q.id=id();q.touch=Date.now();proposals=[];add(q)

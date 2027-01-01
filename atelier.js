@@ -9,7 +9,7 @@ function stateLabel(msg,fail=false){
 function remember(){
   if(!db||!ready||unsafe)return
   const copy=pendingCopy;pendingCopy=null
-  const snapshot={portraitSet:2,all,context,selected:p?.id,journal,companies,ties,weights:Object.fromEntries(engine.populations)}
+  const snapshot={portraitSet:3,all,context,selected:p?.id,journal,companies,ties,weights:Object.fromEntries(engine.populations)}
   try{
     const tx=db.transaction('galerie','readwrite'), store=tx.objectStore('galerie')
     const get=store.get('version04')
@@ -144,7 +144,7 @@ function duplicate(){
  add(q)
 }
 function picture(){
- show('Portrait',`${albums()}<label>Photo personnelle · recadrage carré<input type="file" id="photoFile" accept="image/*"></label><p class="red" id="photoErr"></p><button class="wide" onclick="save();delete p.photo;delete p.folio;closeBox();refresh()">Portrait automatique</button>`)
+ show('Portrait',`${albums()}<label>Photo personnelle · recadrage carré<input type="file" id="photoFile" accept="image/*"></label><p class="red" id="photoErr"></p>`)
  $('photoFile').onchange=async e=>{
    const f=e.target.files[0];if(!f)return
    const url=URL.createObjectURL(f),person=p
@@ -154,9 +154,9 @@ function picture(){
      const c=document.createElement('canvas'),s=Math.min(im.width,im.height);c.width=c.height=Math.min(640,s)
      c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,c.width,c.height)
      if(person!==p||!$('photoFile')||!$('modal').open)return
-     save();p.photo=c.toDataURL('image/jpeg',.84);closeBox();refresh()
+     save();p.photo=c.toDataURL('image/jpeg',.84);p.portraitMode='photo';closeBox();refresh()
    }catch{if($('photoErr'))$('photoErr').textContent='Essaie une photo JPEG ou PNG de moins de 25 Mo.'}
    finally{URL.revokeObjectURL(url)}
  }
 }
-function badges(){return '<div class="row wrap tools"><button onclick="picture()">'+(p.photo?'Portrait':'＋ Portrait')+'</button><button onclick="duplicate()">Dupliquer</button><button onclick="undo()" '+(history.length?'':'disabled')+'>Annuler</button><button onclick="settings()">Sauvegarde</button></div>'}
+function badges(){return '<div class="row wrap tools"><button onclick="picture()">'+'Portrait'+'</button><button onclick="duplicate()">Dupliquer</button><button onclick="undo()" '+(history.length?'':'disabled')+'>Annuler</button><button onclick="settings()">Sauvegarde</button></div>'}

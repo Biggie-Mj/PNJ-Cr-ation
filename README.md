@@ -1,14 +1,16 @@
-# Visages · L’Atelier du MJ 0.7
+# Visages · L’Atelier du MJ 0.8
 
 Application web de création et de suivi de PNJ pour Eberron. Le code, les illustrations et le registre de génération sont publics. Les personnages créés, le journal et les portraits personnels restent dans le stockage du navigateur. Les exports de jeu contiennent des informations destinées au MJ. Conserve-les en dehors du dépôt.
 
-## Atlas et portraits · 0.7
+## Atlas et silhouettes arcaniques · 0.8
 
 **Atlas des lieux** ouvre 160 panoramas classés selon les 33 catégories du registre. La recherche accepte « oeil », « zul'khar » ou un nom de région. Sélectionne « Aussirath » pour retrouver ses 25 entrées, y compris les îles et les cinq sites de la Toundra. Touche un paysage pour en faire le lieu des prochains tirages. Les anciens PNJ gardent leur lieu.
 
-**Choisir le portrait** ouvre les illustrations du peuple du PNJ. Le sélecteur permet de changer de peuple pour parcourir les 96 portraits, sans modifier la fiche. Les 42 peuples disposent d’au moins un portrait automatique pour chacune des deux listes de prénoms. Les six modèles forgeliers et les deux illithids peuvent servir aux deux listes. Un kobold des territoires qorrashi reçoit un portrait blanc en tenue polaire.
+**Portrait automatique** affiche une silhouette magique cyan selon le peuple et le genre, dans l’accueil, la galerie, la fiche, les liens, les groupes et la vue joueurs. Les 42 entrées du registre correspondent à 40 types de silhouettes, les trois origines humaines partagent leur paire. Les imports sans correspondance reçoivent une silhouette neutre.
 
-**Mise à jour**. Sur la même adresse et dans le même navigateur, les personnages qui avaient déjà un portrait conservent leur apparence. Un ancien choix automatique susceptible de changer devient un choix fixe. Pour revenir au tirage actuel, touche « Portrait automatique ». Fais une sauvegarde JSON avant toute restauration. Le menu Sauvegardes → Installation et transfert confirme la fin du téléchargement des illustrations.
+**Bibliothèque**. 81 fichiers WebP transparents de 418 × 418 pixels, indexés dans [silhouettes.json](silhouettes.json). Les 96 anciens dessins et leurs identifiants sont conservés dans le dépôt et les anciennes sauvegardes. Ils ne sont plus affichés par défaut. Les photos importées restent disponibles. Touche le portrait pour alterner entre silhouette automatique, photo personnelle et initiales. Aucun changement de mode ne supprime la photo.
+
+**Mise à jour**. Sur la même adresse et dans le même navigateur, les personnages et leur journal restent dans la même base IndexedDB. Une sauvegarde JSON est recommandée avant toute restauration. Le menu Sauvegardes → Installation et transfert confirme la fin du téléchargement des illustrations.
 
 ## Fiche en jeu · 0.6
 
@@ -79,7 +81,7 @@ Le fichier .gitignore exclut les exportations Visages et Cockpit nommées par d�
 
 Accueil présente six propositions par lieu. Choisir une carte ouvre son aperçu. Ajouter à ma galerie crée une fiche sauvegardée. Le bouton Improviser crée directement la fiche. Dans Galerie, bascule entre mosaïque et liste. Les archives de PNJ se trouvent dans le menu de tri. Les sauvegardes se gèrent depuis Sauvegardes ou la sacoche de l’accueil.
 
-Touche le portrait de la fiche pour changer de visage. Les 96 illustrations sont réutilisables. Lorsque les visages adaptés sont épuisés dans un groupe, les initiales distinguent les membres restants. Le champ folio mémorise une sélection de 0 à 95 ou -1 pour les initiales. Une image personnelle prend le dessus. L’option Portrait automatique supprime le choix manuel et la copie locale de la photo. Vérifie le résultat avant tout partage avec les joueurs.
+Touche le portrait de la fiche pour choisir la silhouette automatique, une photo personnelle ou les initiales. Le choix reste enregistré, ainsi que la photo importée. Vérifie le résultat avant tout partage avec les joueurs.
 
 Les 160 peintures évoquent les lieux du registre. Les détails architecturaux et les couleurs relèvent de l’interprétation artistique. Un lieu libre sans correspondance utilise un fond neutre.
 
@@ -89,7 +91,7 @@ Depuis l’accueil, touche Créer un groupe. Choisis l’un des huit modèles et
 
 Pour un essai à partir d’une galerie vide sans réglages personnalisés, choisis Camp du Dernier Feu, Équipe du tournoi, cinq membres et la référence Mèche0. Donne au groupe le nom « Les Cinq de la Veille ». L’iota a perdu trois minutes de son rapport. Demande aux PJ quel témoin ils interrogent en premier, puis ouvre la fiche correspondante.
 
-Dans Liens, touche le nom d’un autre PNJ pour passer à sa fiche. Un seul lien suffit pour les deux sens. Douze types sont disponibles. La dernière modification de lien peut être annulée avant rechargement ou modification du groupe. Les monogrammes sur fond de paysage évitent de donner le même portrait à plusieurs membres dans un tirage. Tu peux toujours choisir un portrait manuellement.
+Dans Liens, touche le nom d’un autre PNJ pour passer à sa fiche. Un seul lien suffit pour les deux sens. Douze types sont disponibles. La dernière modification de lien peut être annulée avant rechargement ou modification du groupe. Les membres du même peuple et du même genre partagent une silhouette générique. Tu peux différencier une fiche avec une photo personnelle.
 
 L’export de groupe Cockpit inclut les membres archivés du groupe. Le rôle mentionne le groupe et le champ MJ reprend la tension et les relations sous forme de texte. Seule la sauvegarde Visages conserve les liens éditables, leurs notes et les profils de population. Les sauvegardes de la version 0.2 sont acceptées. Pour le transfert vers un appareil déjà utilisé, le mode Ajouter des fiches préserve les fiches, les liens entre fiches existantes et les profils locaux. Le mode Restaurer remplace toute la galerie.
 
@@ -103,7 +105,7 @@ Les modèles sont dans collectifs.js et les formulaires de gestion dans liens.js
 
 ## Suivi de campagne · 0.4
 
-Avant de changer de version, enregistre une copie JSON dans Sauvegardes. La version 0.4 utilise son propre emplacement dans IndexedDB. Au premier lancement sur la même origine, elle lit la galerie locale antérieure si elle est visible. Les versions 0.4, 0.5, 0.6 et 0.7 utilisent le même stockage sur une origine commune. Les versions antérieures évoluent séparément. Si la galerie est vide, utilise Sauvegardes et choisis le fichier JSON de la version précédente. Le mode Ajout conserve les fiches et les événements qui portent déjà un identifiant connu. Il ne fusionne pas deux modifications d’une même fiche. Restaurer remplace toute la galerie. La version 0.3 ne peut pas lire les sauvegardes 0.4.
+Avant de changer de version, enregistre une copie JSON dans Sauvegardes. La version 0.4 utilise son propre emplacement dans IndexedDB. Au premier lancement sur la même origine, elle lit la galerie locale antérieure si elle est visible. Les versions 0.4 à 0.8 utilisent le même stockage sur une origine commune. Les versions antérieures évoluent séparément. Si la galerie est vide, utilise Sauvegardes et choisis le fichier JSON de la version précédente. Le mode Ajout conserve les fiches et les événements qui portent déjà un identifiant connu. Il ne fusionne pas deux modifications d’une même fiche. Restaurer remplace toute la galerie. La version 0.3 ne peut pas lire les sauvegardes 0.4.
 
 ### En cours de séance
 

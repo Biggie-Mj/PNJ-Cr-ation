@@ -26,7 +26,6 @@ function previewTeam(o){
  try{
    const result=parties.batch(o,all)
    draft={o,...result}
-   distinguish(draft.people)
    let name=o.name||draft.title+' · '+o.place
    if(!o.name&&companies.some(c=>c.name===name))name+=' · '+o.seed.slice(-4)
    show('Aperçu du groupe',`<div class="cap">${esc(draft.place)} · ${esc(draft.theme)} · ${o.count} PNJ</div>
@@ -151,7 +150,7 @@ function population(region=false){
  $('atPlace').onclick=()=>swap(false);$('inZone').onclick=()=>swap(true)
 }
 function exportData(){
- return {format:'visages',version:3,portraitSet:2,selected:p?.id,journal,items:all,context,companies,ties,weights:Object.fromEntries(engine.populations)}
+ return {format:'visages',version:3,portraitSet:3,selected:p?.id,journal,items:all,context,companies,ties,weights:Object.fromEntries(engine.populations)}
 }
 function hydrate(d,roster,replace){
  // Construire une copie et contrôler les références avant tout changement de galerie.
@@ -185,7 +184,6 @@ function hydrate(d,roster,replace){
    }
  }
  const entries=book.read(d.journal===undefined?[]:d.journal,ids,replace?[]:journal)
- if(!d.portraitSet)for(const person of roster)if(!existing.has(person.id))keepEarlierLooks(person)
  journal=entries
  companies=teams;ties=edges;previousTie=null;activeTeam='';scope='all';proposals=[]
  engine.populations.clear()

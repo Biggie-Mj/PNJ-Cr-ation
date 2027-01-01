@@ -1,0 +1,13 @@
+/* Silhouettes arcaniques : conserver les proportions et la transparence. */
+.arcanePortrait{object-fit:contain;display:block;height:auto;aspect-ratio:1}
+.arcanePortrait.portrait{border-radius:0}
+.arcanePortrait.med{padding:2px;background:#0a1e23}
+.arcanePortrait.painting{width:94%;left:3%;top:3%;z-index:0}
+.artWindow:has(.arcanePortrait){mask-image:none;-webkit-mask-image:none}
+.artWindow:has(.arcanePortrait):after{display:none}
+.actor.arcanePortrait{width:92%;height:auto;max-height:92%;left:46%;top:50%;transform:translate(-50%,-50%);object-fit:contain}
+.audienceFace.arcanePortrait{mask-image:none;-webkit-mask-image:none}
+.sphere.arcanePortrait{padding:3px;background:#0a1e23}
+.portraitOptions{display:grid;gap:8px;margin:12px 0}
+.portraitLead{margin:12px 0}
+@media(max-width:580px){.actor.arcanePortrait{width:100%;left:46%}}

@@ -61,7 +61,7 @@ function play(){
 // Seuls les champs expressément autorisés arrivent dans le dialogue de projection.
 // Le monogramme ordinaire peut révéler des initiales, on le remplace par un sceau.
 function playerMarkup(person,withName,withText,withPortrait){
- const illustrated=person.photo||validFace(faceId(person))
+ const illustrated=portraitMode(person)!=='initials'
  const name=withName?person.name:''
  const words=withText?person.revealed:''
  const artwork=withPortrait?(illustrated?thumb(person,'audienceFace'):'<span class="anonSeal">'+ico('mask')+'</span>'):''
